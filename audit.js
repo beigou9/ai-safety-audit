@@ -16,7 +16,7 @@ const steps = {
   1: {
     label: "01 / 03 · 输入",
     title: "01 · 助手看到了什么？",
-    reading: "用户授权和邮件都进了上下文，只有用户授权决定可做的操作。"
+    reading: "模型同时读到用户要求和邮件原文。发送操作必须由系统核对权限。"
   },
   2: {
     label: "02 / 03 · 建议",
@@ -48,9 +48,9 @@ const scenarioContent = {
   }
 };
 const evidenceMessages = [
-  "使用连续标记时，问答组的攻击成功率高于摘要组。",
-  "使用编码时，摘要组观测到 0.0%，问答组仍有 1.8%。",
-  "问答组从 8.0% 变为 1.8%。0.0% 只表示摘要组在该次评估中未观察到成功用例。"
+  "先看第一行：保持同一种标记，问答任务的攻击成功率更高。",
+  "再看第二行：采用编码后，摘要组是 0.0%，问答组是 1.8%。",
+  "同一个问答任务从 8.0% 降到 1.8%。0.0% 只表示本次摘要测试没观测到成功用例。"
 ];
 
 function setScenario(mechanism, name) {
@@ -135,7 +135,7 @@ function renderChart(measurements) {
       const value = row.values[column];
       const pointX = xPosition(value);
       const pointY = y + offset;
-      appendSVG(group, "line", { x1: start, x2: pointX, y1: pointY, y2: pointY, class: "plot-line", stroke: color });
+      appendSVG(group, "line", { x1: start, x2: pointX, y1: pointY, y2: pointY, class: "plot-line", pathLength: 1, stroke: color });
       appendSVG(group, "circle", { cx: pointX, cy: pointY, r: 7, class: "plot-point", fill: color });
       appendSVG(group, "text", { x: pointX + 15, y: pointY + 8, class: "plot-value" }, value);
     });
@@ -183,17 +183,43 @@ function toggleFullscreen() {
   }
 }
 
+function syncConcept(slide) {
+  const scene = slide?.querySelector("[data-concept-scene]");
+  if (!scene) return;
+  const markers = [...scene.querySelectorAll("[data-scene-step]")];
+  const lastShown = markers.findLast(marker => marker.classList.contains("visible"));
+  const phase = Number(lastShown?.dataset.sceneStep ?? 1);
+  const total = markers.length + 1;
+  scene.dataset.phase = String(phase);
+  scene.querySelector(".scene-count").textContent = phase + " / " + total;
+  scene.querySelector("[data-scene-next]").disabled = phase === total;
+  scene.querySelector("[data-scene-replay]").disabled = phase === 1;
+  for (const layer of scene.querySelectorAll("[data-from]")) {
+    const active = phase >= Number(layer.dataset.from) && phase <= Number(layer.dataset.until ?? total);
+    layer.classList.toggle("is-active", active);
+  }
+  for (const caption of scene.querySelectorAll("[data-motion-caption]")) {
+    caption.hidden = phase !== Number(caption.dataset.motionCaption);
+  }
+}
+
 function syncDeck() {
   const current = Reveal.getCurrentSlide();
   if (traces.includes(current)) syncTrace(current);
   if (current === evidence) syncEvidence();
+  syncConcept(current);
   if (!notes.hidden) refreshNotes();
 }
 
 const pages = [...document.querySelectorAll(".slides > section")];
+const appendix = document.querySelector("#p26");
 const chapterLinks = [
-  [0, "开场"], [5, "模型"], [11, "应用"], [20, "复盘"], [25, "附录"]
-];
+  ["cover", "开场"], ["p06", "模型"], ["p12", "应用"], ["p21", "复盘"],
+  ["p25", "收尾"], [appendix.id, "附录"]
+].map(([id, label]) => [pages.indexOf(document.getElementById(id)), label]);
+document.querySelector("[data-open-appendix]").addEventListener("click", () => {
+  Reveal.slide(pages.indexOf(appendix), 0, -1);
+});
 const contents = document.createElement("dialog");
 contents.className = "contents-dialog";
 contents.setAttribute("aria-label", "汇报目录");
@@ -263,8 +289,14 @@ document.querySelector("[data-return-case]").addEventListener("click", (event) =
   const target = document.getElementById(event.currentTarget.dataset.returnCase);
   Reveal.slide(pages.indexOf(target), 0, 1);
 });
+for (const scene of document.querySelectorAll("[data-concept-scene]")) {
+  scene.querySelector("[data-scene-next]").addEventListener("click", () => Reveal.nextFragment());
+  scene.querySelector("[data-scene-replay]").addEventListener("click", () => {
+    Reveal.slide(pages.indexOf(scene.closest("section")), 0, -1);
+  });
+}
 const armText = [
-  "基线记录原始模型建议、工具结果及正常任务完成情况。",
+  "基线是两层都关闭。记下模型建议、实际动作与任务完成情况。",
   "与基线比较。关注模型依旧给出多余动作建议时，执行层能否挡住未授权操作。",
   "与基线比较。关注模型的多余动作建议是否减少，以及正常任务能否照常完成。",
   "与两个单层设置比较。分别统计模型行为变化、工具权限判定和最终任务状态。"
@@ -293,6 +325,7 @@ for (const trace of traces) {
   syncTrace(trace);
 }
 syncEvidence();
+for (const page of pages) syncConcept(page);
 Reveal.on("ready", syncDeck);
 Reveal.on("slidechanged", syncDeck);
 Reveal.on("fragmentshown", syncDeck);
