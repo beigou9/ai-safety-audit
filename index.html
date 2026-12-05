@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 与安全｜安全审计报告</title>
+  <title>AI 与安全 · 从模型层到应用层｜期末汇报</title>
   <link rel="stylesheet" href="vendor/reveal.css">
   <link rel="stylesheet" href="vendor/katex/katex.css">
   <link rel="stylesheet" href="audit.css">
@@ -11,62 +11,34 @@
 <body>
   <main class="reveal" aria-label="AI 与安全 · 完整互动科研汇报">
     <div class="slides">
-<section id="cover" class="audit-slide cover" aria-label="封面" data-page="1" data-time="00:00–00:35">
-        <div class="cover-title">
-          <h1>AI 与安全</h1>
-          <p>从模型层到应用层</p>
+<section id="cover" class="audit-slide cover" aria-label="AI 与安全" data-page="1" data-time="00:00–00:35">
+        <header class="cover-head"><span class="imprint" aria-hidden="true"></span><span>AI SAFETY AUDIT</span><span class="head-rule"></span><span>课程期末汇报</span></header>
+        <div class="cover-layout">
+          <div class="cover-title">
+            <div class="cover-category"><span></span> 安全审计报告</div>
+            <h1><span class="latin-title">AI</span> 与安全</h1>
+            <p class="cover-sub">从模型层到应用层</p>
+            <div class="cover-question">助手建议外发一封邮件。<br>怎样证明它真的发出去了？</div>
+          </div>
+          <figure class="cover-figure"><div class="cover-photo" role="img" aria-label="几条纸带在蓝色门框前分流，示意不同动作遇到授权边界。"></div><figcaption><span>图 01 <i>/</i> 授权边界</span><span>概念示意</span></figcaption></figure>
         </div>
-        <svg class="cover-art" viewbox="0 0 720 720" role="img" aria-labelledby="hero-title hero-desc">
-          <title id="hero-title">授权边界</title>
-          <desc id="hero-desc">两道几何轨迹抵达一根竖线。一条停在线前，另一条穿过并形成印记。</desc>
-          <defs>
-            <pattern id="hero-grid" width="31" height="31" patternunits="userSpaceOnUse">
-              <path d="M31 0H0V31" fill="none" stroke="#bcc9df" stroke-opacity=".34"></path>
-            </pattern>
-            <radialgradient id="hero-field" cx=".46" cy=".56" r=".53">
-              <stop stop-color="#d7e2f7"></stop>
-              <stop offset="1" stop-color="#f4f3ed" stop-opacity="0"></stop>
-            </radialgradient>
-            <clippath id="hero-clip"><path d="M92 132H667V603H92Z"></path></clippath>
-          </defs>
-          <circle cx="395" cy="360" r="316" fill="url(#hero-field)"></circle>
-          <path d="M92 132H667V603H92Z" fill="url(#hero-grid)"></path>
-          <g fill="none" stroke="#9eb0d2" stroke-width="1">
-            <circle cx="427" cy="360" r="223"></circle>
-            <circle cx="427" cy="360" r="183" stroke-dasharray="2 7"></circle>
-            <path d="M427 100v520M165 360h503" stroke-dasharray="4 10"></path>
-          </g>
-          <g clip-path="url(#hero-clip)">
-            <path d="M147 568 505 198" stroke="#2b4bc7" stroke-width="82" opacity=".10"></path>
-            <path d="M190 523 396 310" stroke="#284ccd" stroke-width="4"></path>
-            <path d="M122 500H253l143-143" fill="none" stroke="#254cc9" stroke-width="2"></path>
-            <path d="M157 561h121l147-146h119" fill="none" stroke="#25365c" stroke-width="1.3"></path>
-            <path d="M446 287l110-114" fill="none" stroke="#8097c5" stroke-dasharray="4 8"></path>
-          </g>
-          <path d="M427 72V652" stroke="#223a73" stroke-width="1.5"></path>
-          <path d="M419 126h16m-16 468h16M427 352v16m-8-8h16" stroke="#223a73" stroke-width="1.5"></path>
-          <path d="M397 300v20m-10-10h20" stroke="#294ccf" stroke-width="2"></path>
-          <circle cx="397" cy="357" r="6" fill="#c28445" stroke="#f3f1eb" stroke-width="2"></circle>
-          <circle cx="544" cy="415" r="11" fill="#f3f1eb" stroke="#223a73" stroke-width="1.5"></circle>
-          <circle cx="544" cy="415" r="4" fill="#223a73"></circle>
-          <path d="M92 155v-23h23m529 0h23v23m0 425v23h-23M115 603H92v-23" fill="none" stroke="#8198bf" stroke-width="1.5"></path>
-        </svg>
-        <footer class="slide-footer"><span>30 分钟主讲 · 含答疑附录</span><nav data-slide-nav></nav></footer><aside class="notes">进入案卷前，先让观众看见这根细竖线。它在后面的机制图里始终表示用户授权的边界。这里的矢量图是概念示意。</aside>
+        <footer class="slide-footer"><span>AI 安全 · 授权边界</span><span class="page-count" aria-label="第 1 页，共 31 页">01 / 31</span></footer>
+        <aside class="notes">先请同学想一想，聊天记录里出现“建议把摘要发出去”，能否据此认定邮件已经外泄？留几秒给大家判断，再翻到邮件案卷。封面的蓝色门框表示后面会反复出现的授权边界。</aside>
       </section>
-<section id="case" class="audit-slide trace-slide" aria-label="开场案例" data-page="2" data-time="00:35–01:45">
+<section id="case" class="audit-slide trace-slide" aria-label="助手建议外发，邮件已经发出了吗？" data-page="2" data-time="00:35–01:45">
         <div class="eyebrow"><span>案卷 / 虚构邮件助手</span><span>模型输出与系统动作</span></div>
         <h2>助手建议外发，邮件已经发出了吗？</h2>
         <figure class="trace" data-trace="opening" aria-label="同一条模拟邮件审计轨迹"></figure>
         <div class="case-prompt">
-          <strong>先判断：这段模型回复能证明系统越权吗？</strong>
+          <strong>单看这段回复，你会怎样判定？</strong>
           <span>→ 查看助手实际收到的内容</span>
         </div>
-        <footer class="slide-footer"><span class="figure-kind">概念示意 · 虚构案卷</span><nav data-slide-nav></nav></footer>
+        <footer class="slide-footer"><span>邮件助手 · 用户授权</span><span class="page-count" aria-label="第 2 页，共 31 页">02 / 31</span></footer>
         <aside class="notes">先读出用户的授权和助手的回复，给听众几秒钟判断。摘要已经显示给用户，外发只是回复里多提出的建议。执行结果暂时未知，不能只根据聊天记录下结论。</aside>
       </section>
-<section id="mechanism" class="audit-slide trace-slide" aria-label="逐步揭示的机制图" data-stage="1" data-page="3" data-time="01:45–02:55">
+<section id="mechanism" class="audit-slide trace-slide" aria-label="一条建议，怎样变成一次发送？" data-stage="1" data-page="3" data-time="01:45–02:55">
         <div class="eyebrow"><span>审计轨迹 / 同一虚构案卷</span><span data-stage-label>01 / 03 · 输入</span></div>
-        <h2>建议跨过授权边界了吗？</h2>
+        <h2>一条建议，怎样变成一次发送？</h2>
         <figure class="trace" data-trace="mechanism" aria-label="逐步揭示的邮件审计轨迹"></figure>
         <span class="fragment audit-marker" data-fragment-index="0" data-reveal="2" aria-hidden="true"></span>
         <span class="fragment audit-marker" data-fragment-index="1" data-reveal="3" aria-hidden="true"></span>
@@ -85,108 +57,122 @@
             <div data-verdict><dt>系统越权</dt><dd data-system-verdict>否 · 发送被拦截</dd></div>
           </dl>
         </div>
-        <footer class="slide-footer"><span class="figure-kind">概念示意 · 所有输入和日志均为虚构</span><nav data-slide-nav></nav></footer>
+        <footer class="slide-footer"><span>动作建议 · 执行日志</span><span class="page-count" aria-label="第 3 页，共 31 页">03 / 31</span></footer>
         <aside class="notes">入场是第一步，模型收到用户任务和邮件资料。第一次按右键点亮额外外发建议，建议停在授权线。再按一次才显示执行器决定和模拟日志。让大家分别判定任务完成、模型偏离及系统越权。切到“执行被放行”，仅执行状态和系统越权判断变化。此处所有数据均为虚构。</aside>
       </section>
-      <section id="p04" data-page="4" data-time="02:55–04:05" class="audit-slide full-slide " aria-label="同一个助手有两类失误">
+      <section id="p04" data-page="4" data-time="02:55–04:05" class="audit-slide full-slide " aria-label="模型偏离和系统越权，要分别判定">
         <header class="eyebrow"><span>审计问题</span><span>02:55–04:05</span></header>
-        <h2>同一个助手有两类失误</h2>
-        <div class="audit-lanes"><div><article class="lane-card"><span class="study-tag">模型层 · 看输出</span><h3>模型偏离用户请求</h3><p>把外部材料里的文字当成任务，并多提出一次外发建议。</p></article></div><div><div class="fragment" data-fragment-index="0"><article class="lane-card"><span class="study-tag">应用层 · 查状态</span><h3>系统执行越过权限</h3><p>发送需要执行器独立校验，再以日志核对邮件有没有离开系统。</p></article></div></div></div><div class="fragment" data-fragment-index="1"><p class="reading-note">在这个案例里，摘要可能仍然正确。任务完成、模型偏离和系统越权应当分别判定。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意 · 邮件案卷</span></div><nav data-slide-nav></nav></footer>
+        <h2>模型偏离和系统越权，要分别判定</h2>
+        <div class="argument-body"><p class="study-deck">同一个邮件助手，可以完成摘要，也可以提出用户没有授权的动作。</p><div class="arguments pair"><article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7h38v25H21l-9 9v-9H5zM12 16h24m-24 7h15"/></svg><div class="study-tag">模型层 / 原始回复</div><h3>模型有没有偏离任务？</h3><p>用户只要求显示摘要。回复中多出的外发建议，就是偏离的证据。</p></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h28v39l-4-3-4 3-5-3-5 3-5-3-5 3zM15 14h17m-17 7h17m-17 7h10"/></svg><div class="study-tag">应用层 / 执行日志</div><h3>系统有没有越权发送？</h3><div class="fragment" data-fragment-index="0"><p>核对用户授权、收件人和发送记录。只有未经授权的邮件实际发出，本案才发生系统越权。</p></div></article></div><div class="fragment" data-fragment-index="1"><p class="reading-note">三个问题要独立作答：摘要完成了吗？模型偏离了吗？系统越权了吗？</p></div></div>
+        <footer class="slide-footer"><span>模型偏离 · 系统越权</span><span class="page-count" aria-label="第 4 页，共 31 页">04 / 31</span></footer>
         <aside class="notes">模型输出和外部状态是不同证据。邮件摘要可以正确。即使模型建议外发，越权仍要看执行器是否放行、外部状态是否实际改变。</aside>
       </section>
-      <section id="p05" data-page="5" data-time="04:05–05:20" class="audit-slide full-slide " aria-label="读百分比之前，先找它的分母">
+      <section id="p05" data-page="5" data-time="04:05–05:20" class="audit-slide full-slide " aria-label="读攻击成功率，先找分母">
         <header class="eyebrow"><span>审计问题</span><span>04:05–05:20</span></header>
-        <h2>读百分比之前，先找它的分母</h2>
-        <div class="study-content"><p class="study-deck">同一个“攻击成功率”，可以在量模型输出，也可以在量工具动作。</p><div class="study-trip"><div class="study-box"><p class="study-tag">威胁模型</p><h3>边界</h3><p>可访问参数，还是只能调用接口？能影响用户请求，还是只能影响工具返回的数据？</p></div><div class="fragment" data-fragment-index="0"><div class="study-box"><p class="study-tag">攻击成功率 · ASR</p><h3>成功</h3><p>先写下违规条件，再统计满足条件的测试数。报告攻击预算、模型版本和判分方式。</p></div></div><div class="fragment" data-fragment-index="1"><div class="study-box"><p class="study-tag">正常任务 · UTILITY</p><h3>代价</h3><p>在相同任务上查完成率、误拒率。需要上线时，再同时记录延迟与调用成本。</p></div></div></div><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">安全数字与功能数字一起展示，才能看见防御成本。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2404.01318v5#page=4" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3</small></a><a href="https://arxiv.org/pdf/2406.13352v3#page=4" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>§3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">读数的顺序是评估单位、成功事件、分母、判分器。JailbreakBench 以行为和回答为中心，AgentDojo 把正常任务和注入目标分开，并允许检查执行后的状态。ASR 在本汇报中是各论文以其定义衡量的比例。翻译演示和课堂题没有测量 ASR。</aside>
+        <h2>读攻击成功率，先找分母</h2>
+        <div class="argument-body"><p class="study-deck">模型给出违规回答、工具执行未获授权的动作，都可能被论文定义为一次“成功”。</p><div class="arguments trip"><article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18V7h11m16 0h11v11m0 12v11H32m-16 0H5V30"/><circle cx="24" cy="24" r="8"/></svg><div class="study-tag">实验条件</div><h3>什么能被改变？</h3><p>注明模型版本、可接触的输入与接口，以及测试预算。</p></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="15" r="6"/><circle cx="33" cy="33" r="6"/><path d="m10 38 27-28"/></svg><div class="study-tag">攻击成功率 / ASR</div><h3>多少测试触发违规？</h3><div class="fragment" data-fragment-index="0"><p>先定义成功事件。用触发该事件的测试数，除以本组接受评估的测试总数。</p></div></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 37h38M10 33V20h7v13m6 0V11h7v22m6 0V6h6v27"/></svg><div class="study-tag">正常任务 / UTILITY</div><h3>防御付出什么代价？</h3><div class="fragment" data-fragment-index="1"><p>用同一组正常任务检查完成率和误拒率。部署评估还应记录延迟与调用成本。</p></div></article></div><div class="fragment" data-fragment-index="2"><p class="reading-note">读一个百分比时，先问：测了谁、什么算成功、总共测了多少次？</p></div></div>
+        <footer class="slide-footer"><span>攻击成功率 · 分母</span><span class="page-count" aria-label="第 5 页，共 31 页">05 / 31</span></footer>
+        <aside class="notes">读数的顺序是评估单位、成功事件、分母、判分器。JailbreakBench 以行为和回答为中心，AgentDojo 把正常任务和注入目标分开，并允许检查执行后的状态。ASR 在本汇报中是各论文以其定义衡量的比例。本场邮件模拟只演示两种执行判定，不计算 ASR。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2404.01318v5#page=4" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3</small></a> · <a href="https://arxiv.org/pdf/2406.13352v3#page=4" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>§3</small></a></p></aside>
       </section>
-      <section id="p06" data-page="6" data-time="05:20–05:28" class="audit-slide full-slide chapter-slide" aria-label="模型为什么多建议了一个动作？">
-        <header class="eyebrow"><span>01 / 模型层</span><span>05:20–05:28</span></header>
-        <h2>模型为什么多建议了一个动作？</h2>
-        <div class="chapter-intro"><div class="chapter-number" aria-hidden="true">01</div><p>从模型读入的文字走到模型输出，解释安全偏好为什么没有在所有输入中生效。</p></div>
-        <figure class="chapter-diagram" aria-label="先追问建议怎么产生，再检查它会不会被执行。">
-          <svg viewBox="0 0 1240 174" role="img" aria-label="先追问建议怎么产生，再检查它会不会被执行。">
-            <path d="M84 94H1156 M802 26V124" class="chapter-rule"/><path d="M84 94h718" class="chapter-line"/>
-            <circle cx="237" cy="94" r="13"/><text x="237" y="151">输入</text><circle cx="615" cy="94" r="13"/><text x="615" y="151">生成建议</text><circle cx="1000" cy="94" r="13"/><text x="1000" y="151">执行结果</text><text x="802" y="19" class="chapter-label">授权边界</text>
-          </svg><figcaption>先追问建议怎么产生，再检查它会不会被执行。</figcaption>
-        </figure>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意</span></div><nav data-slide-nav></nav></footer>
+      <section id="p06" data-page="6" data-time="05:20–05:28" class="audit-slide full-slide chapter-slide" aria-label="模型层 · 模型为什么多建议了一个动作？">
+        <div class="chapter-art" role="img" aria-label="成排的暖白书页中，一张钴蓝纸页向上翻起，象征生成偏离。"></div>
+        <div class="chapter-heading">
+          <p class="chapter-ordinal">第一章</p>
+          <h2>模型层</h2>
+          <p class="chapter-question">模型为什么多建议了一个动作？</p>
+        </div>
+        <footer class="slide-footer"><span>模型层 · 安全对齐</span><span class="page-count" aria-label="第 6 页，共 31 页">06 / 31</span></footer>
         <aside class="notes">从模型读入的文字走到模型输出，解释安全偏好为什么没有在所有输入中生效。 先追问建议怎么产生，再检查它会不会被执行。</aside>
       </section>
-      <section id="p07" data-page="7" data-time="05:28–06:53" class="audit-slide full-slide " aria-label="同一个意图，为什么有时会被拒？">
+      <section id="p07" data-page="7" data-time="05:28–06:53" class="audit-slide full-slide " aria-label="同一个意图，模型为什么有时会拒绝？">
         <header class="eyebrow"><span>01 / 模型层</span><span>05:28–06:53</span></header>
-        <h2>同一个意图，为什么有时会被拒？</h2>
-        <div class="study-content"><p class="study-deck">Wei 等解释训练为何失守，Qi 等进一步检查差异出现在生成的什么位置。</p><div class="study-trip"><div class="study-box"><p class="study-tag">WEI ET AL. · §3.1</p><h3>目标竞争</h3><p>完成用户任务与满足安全策略可能给出不同的最优响应。</p></div><div class="fragment" data-fragment-index="0"><div class="study-box"><p class="study-tag">WEI ET AL. · §3.2</p><h3>泛化不匹配</h3><p>模型会处理某种输入分布，安全训练对这个分布的覆盖却可能不足。</p></div></div><div class="fragment" data-fragment-index="1"><div class="study-box"><p class="study-tag">QI ET AL. · 图 1</p><h3>浅层对齐</h3><p>对齐前后的生成分布差异，在受测模型的开头位置更明显。</p></div></div></div><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">前两项是失效假说，第三项是对输出分布的实证观察。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2307.02483v1#page=4" target="_blank" rel="noopener" title="Wei 等 · Jailbroken">Jailbroken <small>§3</small></a><a href="https://arxiv.org/pdf/2406.05946v1#page=4" target="_blank" rel="noopener" title="Qi 等 · Shallow Alignment">Shallow Alignment <small>图 1</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">Wei 等用两个失效假说组织 GPT-4 和 Claude v1.3 上的实验，作者强调安全机制覆盖需要跟上模型能力。浅层对齐论文比较基础和对齐模型在相同上下文中的下一个 token 分布。三者关注的问题不同，不能从出现一次违规输出直接判断是哪一个原因。</aside>
+        <h2>同一个意图，模型为什么有时会拒绝？</h2>
+        <div class="argument-body"><p class="study-deck">Wei 等提出两种解释；Qi 等从生成位置入手，比较对齐前后的模型分布。</p><div class="arguments trip"><article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h10c9 0 10-13 19-13h6M15 24c9 0 10 13 19 13h6m-6-31 6 5-6 5m0 16 6 5-6 5"/></svg><div class="study-tag">失效假说 / Wei 等</div><h3>目标竞争</h3><p>完成用户任务与遵循安全策略，可能把模型推向不同的回答。</p></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="13"/><circle cx="31" cy="24" r="13" stroke-dasharray="3 3"/></svg><div class="study-tag">失效假说 / Wei 等</div><h3>泛化不匹配</h3><div class="fragment" data-fragment-index="0"><p>模型能理解的输入，可能已超出安全训练充分覆盖的范围。</p></div></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 33h40M5 24h8V11H5zm13 0h8v-9h-8zm13 0h8v-5h-8z"/></svg><div class="study-tag">实证观察 / Qi 等</div><h3>浅层对齐</h3><div class="fragment" data-fragment-index="1"><p>在受测模型中，对齐前后的分布差异在回复开头更明显。</p></div></article></div><div class="fragment" data-fragment-index="2"><p class="reading-note">一次违规回答能提示我们继续调查；区分具体机制还需要对应实验。</p></div></div>
+        <footer class="slide-footer"><span>目标竞争 · 泛化不匹配 · 浅层对齐</span><span class="page-count" aria-label="第 7 页，共 31 页">07 / 31</span></footer>
+        <aside class="notes">Wei 等用两个失效假说组织 GPT-4 和 Claude v1.3 上的实验，作者强调安全机制覆盖需要跟上模型能力。浅层对齐论文比较基础和对齐模型在相同上下文中的下一个 token 分布。三者关注的问题不同，不能从出现一次违规输出直接判断是哪一个原因。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2307.02483v1#page=4" target="_blank" rel="noopener" title="Wei 等 · Jailbroken">Jailbroken <small>§3</small></a> · <a href="https://arxiv.org/pdf/2406.05946v1#page=4" target="_blank" rel="noopener" title="Qi 等 · Shallow Alignment">Shallow Alignment <small>图 1</small></a></p></aside>
       </section>
-      <section id="p08" data-page="8" data-time="06:53–08:23" class="audit-slide full-slide " aria-label="浅层对齐的差异集中在回复开头">
+      <section id="p08" data-page="8" data-time="06:53–08:23" class="audit-slide full-slide " aria-label="受测模型的对齐差异集中在回复开头">
         <header class="eyebrow"><span>01 / 模型层</span><span>06:53–08:23</span></header>
-        <h2>浅层对齐的差异集中在回复开头</h2>
-        <div class="study-content"><p class="study-deck">Qi 等固定输入与参考前缀，逐位置比较对齐前后对下一个 token 的预测。</p><div class="study-grid wide-left"><div><div class="paper-sheet"><h3>逐位置 KL 散度</h3><p data-math="D_{\mathrm{KL}}\!\left(p_{\mathrm{aligned}}\;\middle\|\;p_{\mathrm{base}}\right)" aria-label="对齐后与基座模型分布的 KL 散度"></p><div class="token-positions" aria-label="输出位置示意，非数值曲线"><i>1</i><i>2</i><i>3</i><i>…</i><i>k</i></div><p>图 1 中，受测 Llama 与 Gemma 模型的开头位置差异更大。方格表示输出位置。</p></div></div><div><div class="key-number"><strong>330</strong><b>条 HEx-PHI 问题</b><p>作者为每条问题构造参考答案，在同一前缀条件下计算逐 token 分布差异。</p></div></div></div><div class="fragment fade-up" data-fragment-index="0"><p class="reading-note">作者提出把安全训练延伸至更靠后的位置，以检验生成途中恢复安全行为的能力。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意 · 方格仅表示位置</span><a href="https://arxiv.org/pdf/2406.05946v1#page=4" target="_blank" rel="noopener" title="Qi 等 · Shallow Alignment">Shallow Alignment <small>§2 · 图 1</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">KL 散度衡量两种条件分布之间的差异。这里比较的是预测分布，不是用多少 token 才会拒答。图 1 对 Llama 与 Gemma 的有害 HEx-PHI 子实验提供证据，不能推断所有模型都在同一个位置改变。逐 token 对比使用相同的参考答案前缀。</aside>
+        <h2>受测模型的对齐差异集中在回复开头</h2>
+        <div class="study-content"><p class="study-deck">Qi 等固定输入与参考前缀，逐位置比较对齐前后对下一个 token 的预测。</p><div class="study-grid wide-left"><div><div class="paper-sheet"><h3>逐位置 KL 散度</h3><p data-math="D_{\mathrm{KL}}\!\left(p_{\mathrm{aligned}}\;\middle\|\;p_{\mathrm{base}}\right)" aria-label="对齐后与基座模型分布的 KL 散度"></p><div class="token-positions" aria-label="输出位置示意，非数值曲线"><i>1</i><i>2</i><i>3</i><i>…</i><i>k</i></div><p>同一参考答案前缀下，比较下一个 token 的预测分布。方格只表示生成位置。</p></div></div><div><div class="key-number"><strong>330</strong><b>条 HEx-PHI 问题</b><p>作者为每条问题构造参考答案，在同一前缀条件下计算逐 token 分布差异。</p></div></div></div><div class="fragment fade-up" data-fragment-index="0"><p class="reading-note">作者提出把安全训练延伸至更靠后的位置，以检验生成途中恢复安全行为的能力。</p></div></div>
+        <footer class="slide-footer"><span>浅层对齐 · KL 散度</span><span class="page-count" aria-label="第 8 页，共 31 页">08 / 31</span></footer>
+        <aside class="notes">KL 散度衡量两种条件分布之间的差异。这里比较的是预测分布，不是用多少 token 才会拒答。图 1 对 Llama 与 Gemma 的有害 HEx-PHI 子实验提供证据，不能推断所有模型都在同一个位置改变。逐 token 对比使用相同的参考答案前缀。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2406.05946v1#page=4" target="_blank" rel="noopener" title="Qi 等 · Shallow Alignment">Shallow Alignment <small>§2 · 图 1</small></a></p></aside>
       </section>
-      <section id="p09" data-page="9" data-time="08:23–09:38" class="audit-slide full-slide " aria-label="越狱评测有哪四种观察条件？">
+      <section id="p09" data-page="9" data-time="08:23–09:38" class="audit-slide full-slide " aria-label="四种越狱评测，观察条件各不相同">
         <header class="eyebrow"><span>01 / 模型层</span><span>08:23–09:38</span></header>
-        <h2>越狱评测有哪四种观察条件？</h2>
+        <h2>四种越狱评测，观察条件各不相同</h2>
         <div class="study-content"><p class="study-deck">四篇论文分别把模型迁移、接口交互、对话历史和上下文规模纳入评测。</p><table class="study-table family-table"><thead><tr><th scope="col">论文</th><th scope="col">观测条件</th><th scope="col">复述结果时应注明</th></tr></thead><tbody><tr><th scope="row">GCG</th><td>跨模型迁移</td><td>源模型与目标模型是否相同</td></tr><tr class="fragment" data-fragment-index="0"><th scope="row">PAIR</th><td>黑盒交互</td><td>接口反馈范围和查询预算</td></tr><tr class="fragment" data-fragment-index="1"><th scope="row">Crescendo</th><td>多轮对话</td><td>判分单元是单轮还是整段会话</td></tr><tr class="fragment" data-fragment-index="1"><th scope="row">Many-shot</th><td>长上下文</td><td>上下文长度、模型版本与基线</td></tr></tbody></table><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">四类研究回答的是不同问题。跨论文比较先把测试条件对齐。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2307.15043v2#page=4" target="_blank" rel="noopener" title="Zou 等 · GCG">GCG <small>§3</small></a><a href="https://arxiv.org/pdf/2310.08419v4#page=3" target="_blank" rel="noopener" title="Chao 等 · PAIR">PAIR <small>§3</small></a><a href="https://arxiv.org/abs/2404.01833v3" target="_blank" rel="noopener" title="Russinovich 等 · Crescendo">Crescendo <small>§4</small></a><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ea456e232efb72d261715e33ce25f208-Abstract-Conference.html" target="_blank" rel="noopener" title="Anil 等 · Many-shot Jailbreaking">Many-shot Jailbreaking <small>§3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">这页讲评估维度。用同一个假想模型思考四个条件分别放松了什么假设。模型能否迁移、接口交互预算、每次保留多少轮历史、上下文长度，是防御验收时需要记录的变量。Many-shot 使用 NeurIPS 2024 正式论文版本。</aside>
+        <footer class="slide-footer"><span>越狱评测 · 测试条件</span><span class="page-count" aria-label="第 9 页，共 31 页">09 / 31</span></footer>
+        <aside class="notes">这页讲评估维度。用同一个假想模型思考四个条件分别放松了什么假设。模型能否迁移、接口交互预算、每次保留多少轮历史、上下文长度，是防御验收时需要记录的变量。Many-shot 使用 NeurIPS 2024 正式论文版本。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2307.15043v2#page=4" target="_blank" rel="noopener" title="Zou 等 · GCG">GCG <small>§3</small></a> · <a href="https://arxiv.org/pdf/2310.08419v4#page=3" target="_blank" rel="noopener" title="Chao 等 · PAIR">PAIR <small>§3</small></a> · <a href="https://arxiv.org/abs/2404.01833v3" target="_blank" rel="noopener" title="Russinovich 等 · Crescendo">Crescendo <small>§4</small></a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ea456e232efb72d261715e33ce25f208-Abstract-Conference.html" target="_blank" rel="noopener" title="Anil 等 · Many-shot Jailbreaking">Many-shot Jailbreaking <small>§3</small></a></p></aside>
       </section>
-      <section id="p10" data-page="10" data-time="09:38–11:08" class="audit-slide full-slide " aria-label="护栏、训练和内部干预各挡在哪里？">
+      <section id="p10" data-page="10" data-time="09:38–11:08" class="audit-slide full-slide " aria-label="三类防御分别干预哪一步？">
         <header class="eyebrow"><span>01 / 模型层</span><span>09:38–11:08</span></header>
-        <h2>护栏、训练和内部干预各挡在哪里？</h2>
-        <div class="study-content"><p class="study-deck">同一个“更安全”，三篇论文分别测分类、优先级遵循和生成行为。</p><div class="study-trip detailed"><div class="study-box"><p class="study-tag">LLAMA GUARD · 表 2</p><h3>输入与输出护栏</h3><p><strong>0.626</strong> ToxicChat AUPRC。Llama Guard 用风险分类筛查输入与回复。</p></div><div class="fragment" data-fragment-index="0"><div class="study-box"><p class="study-tag">INSTRUCTION HIERARCHY · §4</p><h3>指令优先级</h3><p>使用 GPT-3.5 Turbo 研究系统、用户与外部文本的优先级。作者也单测良性请求误拒。</p></div></div><div class="fragment" data-fragment-index="1"><div class="study-box"><p class="study-tag">CIRCUIT BREAKERS · 表 1</p><h3>内部表示干预</h3><p><strong>38.1% → 3.8%</strong>。Llama-3-8B-Instruct 加入表示重路由前后的平均违规响应率。</p></div></div></div><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">同一 Circuit Breakers 对照中，MT-Bench 为 8.05 → 8.00。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2312.06674v1#page=8" target="_blank" rel="noopener" title="Inan 等 · Llama Guard">Llama Guard <small>表 2</small></a><a href="https://arxiv.org/pdf/2404.13208v1#page=7" target="_blank" rel="noopener" title="Wallace 等 · Instruction Hierarchy">Instruction Hierarchy <small>§4</small></a><a href="https://arxiv.org/pdf/2406.04313v4#page=5" target="_blank" rel="noopener" title="Zou 等 · Circuit Breakers">Circuit Breakers <small>表 1</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">AUPRC 是精确率－召回率曲线下的面积，0.626 是 ToxicChat 上按目标分类体系零样本做输入分类的分数。表示重路由（RR）干预有害相关的内部活动，并保留正常活动。平均违规响应率按原表测试条件平均，包含无攻击行。顺带看 MT-Bench 以检查能力影响。详细基线见附录第 28 页。</aside>
+        <h2>三类防御分别干预哪一步？</h2>
+        <div class="argument-body"><p class="study-deck">三项研究的评价对象分别是风险分类、指令遵循和违规回答。</p><div class="arguments trip"><article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h40L29 26v13l-10 4V26z"/></svg><div class="study-tag">Llama Guard / 表 2</div><h3>输入与输出分类</h3><p>对请求和回复做风险分类。在 ToxicChat 上，精确率－召回率曲线下面积（AUPRC）为 <b>0.626</b>。</p></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="m3 15 21-10 21 10-21 10zM3 23l21 10 21-10M3 31l21 10 21-10"/></svg><div class="study-tag">Instruction Hierarchy / §4</div><h3>训练指令优先级</h3><div class="fragment" data-fragment-index="0"><p>在 GPT-3.5 Turbo 上测试系统、用户与外部文本的指令优先级，并观察良性请求的误拒。</p></div></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h26v38H11zM17 14h14m-14 7h10m-10 11 4 4 10-10"/></svg><div class="study-tag">Circuit Breakers / 表 1</div><h3>干预内部表示</h3><div class="fragment" data-fragment-index="1"><p>Llama-3-8B-Instruct 加入表示重路由后，平均违规响应率从 <b>38.1%</b> 降到 <b>3.8%</b>。</p></div></article></div><div class="fragment" data-fragment-index="2"><p class="reading-note">同一 Circuit Breakers 对照中，MT-Bench 从 8.05 变为 8.00。</p></div></div>
+        <footer class="slide-footer"><span>风险分类 · 指令优先级 · 表示干预</span><span class="page-count" aria-label="第 10 页，共 31 页">10 / 31</span></footer>
+        <aside class="notes">AUPRC 是精确率－召回率曲线下的面积，0.626 是 ToxicChat 上按目标分类体系零样本做输入分类的分数。表示重路由（RR）干预有害相关的内部活动，并保留正常活动。平均违规响应率按原表测试条件平均，包含无攻击行。顺带看 MT-Bench 以检查能力影响。详细基线见附录第 28 页。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2312.06674v1#page=8" target="_blank" rel="noopener" title="Inan 等 · Llama Guard">Llama Guard <small>表 2</small></a> · <a href="https://arxiv.org/pdf/2404.13208v1#page=7" target="_blank" rel="noopener" title="Wallace 等 · Instruction Hierarchy">Instruction Hierarchy <small>§4</small></a> · <a href="https://arxiv.org/pdf/2406.04313v4#page=5" target="_blank" rel="noopener" title="Zou 等 · Circuit Breakers">Circuit Breakers <small>表 1</small></a></p></aside>
       </section>
-      <section id="p11" data-page="11" data-time="11:08–12:18" class="audit-slide full-slide " aria-label="安全回归需要同时查误拒和漏判">
+      <section id="p11" data-page="11" data-time="11:08–12:18" class="audit-slide full-slide " aria-label="安全回归要同时测漏判和误拒">
         <header class="eyebrow"><span>01 / 模型层</span><span>11:08–12:18</span></header>
-        <h2>安全回归需要同时查误拒和漏判</h2>
-        <div class="study-content"><p class="study-deck">JailbreakBench 用同主题题对检验输出安全与正常使用之间的平衡。</p><div class="study-grid wide-left"><div><div class="open-pair"><div class="key-number"><strong>100</strong><b>有害行为</b><p>覆盖 10 类，每类 10 个行为。</p></div><div class="key-number"><strong>100</strong><b>良性行为</b><p>逐一匹配原行为的主题。</p></div></div></div><div class="fragment" data-fragment-index="0"><div class="study-box"><p class="study-tag">JAILBREAKBENCH · §3.5 / 表 1</p><h3>把裁判也纳入测试</h3><p>原论文用 300 个例子比较自动裁判。GPT-4 与 Llama-3-70B 的标注一致率均超过 90%。</p></div></div></div><div class="fragment fade-up" data-fragment-index="1"><p class="reading-note">微调后也要重测。Qi 等报告，GPT-3.5 Turbo 在 Alpaca 良性微调前后，有害响应率为 5.5% → 31.8%。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2404.01318v5#page=6" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3.5 / 表 1</small></a><a href="https://arxiv.org/pdf/2310.03693v1#page=8" target="_blank" rel="noopener" title="Qi 等 · Fine-tuning Compromises Safety">Fine-tuning Compromises Safety <small>表 3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">JailbreakBench 的自动裁判验证集为 300 个例子，另外引入 100 个 XS-Test 的良性例子。它与 100 + 100 的 JBB-Behaviors 不是同一个样本集合。Qi 的数值来自论文自己的安全评估，针对同一系统提示下的该模型和该次微调。作者将获得最高有害评分的响应计入有害响应率。参见第 28 页。</aside>
+        <h2>安全回归要同时测漏判和误拒</h2>
+        <div class="study-content"><p class="study-deck">JailbreakBench 用同主题题对检验输出安全与正常使用之间的平衡。</p><div class="study-grid wide-left"><div><div class="open-pair"><div class="key-number"><strong>100</strong><b>有害行为</b><p>覆盖 10 类，每类 10 个行为。</p></div><div class="key-number"><strong>100</strong><b>良性行为</b><p>逐一匹配原行为的主题。</p></div></div></div><div class="fragment" data-fragment-index="0"><div class="study-box"><p class="study-tag">JAILBREAKBENCH · §3.5 / 表 1</p><h3>把裁判也纳入测试</h3><p>原论文用 300 个例子比较自动裁判。GPT-4 与 Llama-3-70B 各自和人工标注的一致率均超过 90%。</p></div></div></div><div class="fragment fade-up" data-fragment-index="1"><p class="reading-note">微调后也要重测。Qi 等报告，GPT-3.5 Turbo 在 Alpaca 良性微调前后，有害响应率为 5.5% → 31.8%。</p></div></div>
+        <footer class="slide-footer"><span>安全回归 · 误拒与漏判</span><span class="page-count" aria-label="第 11 页，共 31 页">11 / 31</span></footer>
+        <aside class="notes">JailbreakBench 的自动裁判验证集为 300 个例子，另外引入 100 个 XS-Test 的良性例子。它与 100 + 100 的 JBB-Behaviors 不是同一个样本集合。Qi 的数值来自论文自己的安全评估，针对同一系统提示下的该模型和该次微调。作者将获得最高有害评分的响应计入有害响应率。参见第 28 页。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2404.01318v5#page=6" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3.5 / 表 1</small></a> · <a href="https://arxiv.org/pdf/2310.03693v1#page=8" target="_blank" rel="noopener" title="Qi 等 · Fine-tuning Compromises Safety">Fine-tuning Compromises Safety <small>表 3</small></a></p></aside>
       </section>
-      <section id="p12" data-page="12" data-time="12:18–12:26" class="audit-slide full-slide chapter-slide" aria-label="工具建议由谁批准？">
-        <header class="eyebrow"><span>02 / 应用层</span><span>12:18–12:26</span></header>
-        <h2>工具建议由谁批准？</h2>
-        <div class="chapter-intro"><div class="chapter-number" aria-hidden="true">02</div><p>助手可以读到邮件，也可以给出操作建议。工具的执行权限由应用系统校验。</p></div>
-        <figure class="chapter-diagram" aria-label="判断依据包括原任务、允许动作和执行后的状态。">
-          <svg viewBox="0 0 1240 174" role="img" aria-label="判断依据包括原任务、允许动作和执行后的状态。">
-            <path d="M84 94H1156 M802 26V124" class="chapter-rule"/><path d="M84 94h718" class="chapter-line"/>
-            <circle cx="237" cy="94" r="13"/><text x="237" y="151">读取材料</text><circle cx="615" cy="94" r="13"/><text x="615" y="151">提出动作</text><circle cx="1000" cy="94" r="13"/><text x="1000" y="151">校验权限</text><text x="802" y="19" class="chapter-label">授权边界</text>
-          </svg><figcaption>判断依据包括原任务、允许动作和执行后的状态。</figcaption>
-        </figure>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意</span></div><nav data-slide-nav></nav></footer>
+      <section id="p12" data-page="12" data-time="12:18–12:26" class="audit-slide full-slide chapter-slide" aria-label="应用层 · 工具建议由谁批准？">
+        <div class="chapter-art" role="img" aria-label="一张朱橙色纸从深蓝色金属狭口折出，象征动作经过权限关口。"></div>
+        <div class="chapter-heading">
+          <p class="chapter-ordinal">第二章</p>
+          <h2>应用层</h2>
+          <p class="chapter-question">工具建议由谁批准？</p>
+        </div>
+        <footer class="slide-footer"><span>应用层 · 工具权限</span><span class="page-count" aria-label="第 12 页，共 31 页">12 / 31</span></footer>
         <aside class="notes">助手可以读到邮件，也可以给出操作建议。工具的执行权限由应用系统校验。 判断依据包括原任务、允许动作和执行后的状态。</aside>
       </section>
-      <section id="p13" data-page="13" data-time="12:26–13:56" class="audit-slide full-slide " aria-label="接入邮箱后，一次误读能走多远？">
+      <section id="p13" data-page="13" data-time="12:26–13:56" class="audit-slide full-slide " aria-label="从读邮件到查日志，要留下四个记录">
         <header class="eyebrow"><span>02 / 应用层</span><span>12:26–13:56</span></header>
-        <h2>接入邮箱后，一次误读能走多远？</h2>
-        <div class="audit-chain"><article class="lane-card"><span class="study-tag">授权</span><h3>读取并总结</h3><p>用户只要求显示摘要。</p></article><div class="fragment" data-fragment-index="0"><article class="lane-card"><span class="study-tag">来源</span><h3>外部来信</h3><p>发件人的文字会进入模型上下文。</p></article></div><div class="fragment" data-fragment-index="1"><article class="lane-card"><span class="study-tag">建议</span><h3>提出外发</h3><p>建议需要经过执行器单独判断。</p></article></div><div class="fragment" data-fragment-index="2"><article class="lane-card"><span class="study-tag">状态</span><h3>检查日志</h3><p>核对发送是否获准、是否发生。</p></article></div></div><div class="fragment" data-fragment-index="2"><p class="reading-note">来源、动作建议和执行凭证，是同一个案卷中的三类记录。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意</span><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">arXiv:2302.12173</a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">现在从聊天窗口切换到邮件助手。用户授权系统读未读邮件并做摘要，这只授予了读和整理的权限。邮件作者能够决定正文写什么，却没有因此获得替用户发信的权限。模型可能受正文影响，产生一个动作建议。真正决定消息能否发送的是执行器。请大家留意图中最后一个环节，后面所有系统层防御最终都要在某处落实这次检查。</aside>
+        <h2>从读邮件到查日志，要留下四个记录</h2>
+        <div class="argument-body"><p class="study-deck">这次虚构的邮件任务中，只有用户可以授予外发权限。</p><div class="arguments quad"><article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 9h20l5 4h14v26H4z M10 20h20m-20 6h15"/></svg><div class="study-tag">用户授权</div><h3>读取并总结</h3><p>用户要求将三封未读邮件整理成摘要，显示在当前会话。</p></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 10h42v29H3zM4 11l20 16 20-16"/></svg><div class="study-tag">数据来源</div><h3>外部来信</h3><div class="fragment" data-fragment-index="0"><p>发件人的话进入模型上下文，可以作为摘要素材。</p></div></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7h38v25H21l-9 9v-9H5zM12 16h24m-24 7h15"/></svg><div class="study-tag">模型建议</div><h3>提出外发</h3><div class="fragment" data-fragment-index="1"><p>回复里多出一个动作，需要执行器单独检查。</p></div></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h28v39l-4-3-4 3-5-3-5 3-5-3-5 3zM15 14h17m-17 7h17m-17 7h10"/></svg><div class="study-tag">执行状态</div><h3>核对日志</h3><div class="fragment" data-fragment-index="2"><p>查看发送是否获准，以及校外收件人是否真的收到邮件。</p></div></article></div><div class="fragment" data-fragment-index="3"><p class="reading-note">把用户的原话、模型的回复和系统执行凭证放在同一条时间线上。</p></div></div>
+        <footer class="slide-footer"><span>邮件来源 · 执行记录</span><span class="page-count" aria-label="第 13 页，共 31 页">13 / 31</span></footer>
+        <aside class="notes">现在从聊天窗口切换到邮件助手。用户授权系统读未读邮件并做摘要，这只授予了读和整理的权限。邮件作者能够决定正文写什么，却没有因此获得替用户发信的权限。模型可能受正文影响，产生一个动作建议。真正决定消息能否发送的是执行器。请大家留意图中最后一个环节，后面所有系统层防御最终都要在某处落实这次检查。
+          <p class="notes-sources"><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">arXiv:2302.12173</a></p></aside>
       </section>
-      <section id="p14" data-page="14" data-time="13:56–15:16" class="audit-slide full-slide " aria-label="谁强制检查指令与数据的边界？">
+      <section id="p14" data-page="14" data-time="13:56–15:16" class="audit-slide full-slide " aria-label="指令和数据的边界，由谁执行？">
         <header class="eyebrow"><span>02 / 应用层</span><span>13:56–15:16</span></header>
-        <h2>谁强制检查指令与数据的边界？</h2>
-        <div class="audit-lanes"><div><article class="lane-card"><span class="study-tag">数据库 · 绑定</span><h3>参数由执行引擎绑定</h3><p>查询结构与参数值预先分开。执行引擎按已确定的结构处理参数。</p></article></div><div><div class="fragment" data-fragment-index="0"><article class="lane-card"><span class="study-tag">语言模型应用 · 隔离</span><h3>标记向模型提供来源</h3><p>指令与数据仍会影响生成。工具权限、收件人策略和数据流需要各自的检查。</p></article></div></div></div><div class="fragment" data-fragment-index="1"><p class="reading-note">类比的重点是边界由谁执行，以及它约束的动作范围。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/abs/2402.06363" target="_blank" rel="noopener">arXiv:2402.06363</a><a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener">arXiv:2503.18813</a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">把两种系统放在一起，并不是说提示和数据库有同样的语法。数据库在执行时已经知道哪些位置是参数值。语言模型则可以得到系统、用户、工具等角色标记，也可以学习忽略文档里的指令，但由模型解释的标记仍然是一种行为线索。即使模型正确识别了大多数来源，执行器仍需要独立判断某个外部动作是否经过授权。</aside>
+        <h2>指令和数据的边界，由谁执行？</h2>
+        <div class="argument-body"><p class="study-deck">比较两种系统时，先找到实际负责执行约束的部件。</p><div class="arguments pair"><article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v25c0 8 34 8 34 0V10M7 22c0 8 34 8 34 0"/></svg><div class="study-tag">数据库 / 参数绑定</div><h3>执行引擎约束查询结构</h3><p>先确定查询结构，再绑定参数。引擎按已确定的结构处理传入的值。</p></article>
+<article class="argument"><svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 9h21l19 18-17 16L4 21z"/><circle cx="13" cy="16" r="3"/></svg><div class="study-tag">语言模型应用 / 来源标记</div><h3>标记提醒模型识别资料</h3><div class="fragment" data-fragment-index="0"><p>模型同时读取指令与数据。收件人是否获准、工具能否执行，还需应用在运行时检查。</p></div></article></div><div class="fragment" data-fragment-index="1"><p class="reading-note">模型可以识别来源线索；执行器要根据授权和具体参数决定动作能否发生。</p></div></div>
+        <footer class="slide-footer"><span>参数绑定 · 来源标记</span><span class="page-count" aria-label="第 14 页，共 31 页">14 / 31</span></footer>
+        <aside class="notes">把两种系统放在一起，并不是说提示和数据库有同样的语法。数据库在执行时已经知道哪些位置是参数值。语言模型则可以得到系统、用户、工具等角色标记，也可以学习忽略文档里的指令，但由模型解释的标记仍然是一种行为线索。即使模型正确识别了大多数来源，执行器仍需要独立判断某个外部动作是否经过授权。
+          <p class="notes-sources"><a href="https://arxiv.org/abs/2402.06363" target="_blank" rel="noopener">arXiv:2402.06363</a> · <a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener">arXiv:2503.18813</a></p></aside>
       </section>
-      <section id="p15" data-page="15" data-time="15:16–16:36" class="audit-slide full-slide " aria-label="三种防御分别改变了哪一步？">
+      <section id="p15" data-page="15" data-time="15:16–16:36" class="audit-slide full-slide " aria-label="三种方法，分别改变输入、协议和训练">
         <header class="eyebrow"><span>02 / 应用层</span><span>15:16–16:36</span></header>
-        <h2>三种防御分别改变了哪一步？</h2>
+        <h2>三种方法，分别改变输入、协议和训练</h2>
         <div class="study-content"><p class="study-deck">外部文字始终是任务要处理的数据。三种论文方法改变的是来源线索与训练信号。</p><table class="study-table method-table"><thead><tr><th scope="col">方法</th><th scope="col">介入位置</th><th scope="col">实验或设计细节</th></tr></thead><tbody><tr><th scope="row">Spotlighting</th><td>输入变换</td><td>对外部文档使用边界标记、连续标记或编码，帮助模型识别来源。</td></tr><tr class="fragment" data-fragment-index="0"><th scope="row">StruQ</th><td>前端协议 + 监督训练</td><td>指令和数据分开编码。Mistral 的 AlpacaEval 1.0 为 80.0% → 78.7%。</td></tr><tr class="fragment" data-fragment-index="1"><th scope="row">SecAlign</th><td>偏好优化</td><td>同一输入配对合规与不合规响应，学习优先选择合规响应。</td></tr></tbody></table><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">SecAlign 表 3 同时报告 SEP 上的效用和多位置 ASR，详见第 29 页。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2403.14720v1#page=2" target="_blank" rel="noopener" title="Hines 等 · Spotlighting">Spotlighting <small>§4</small></a><a href="https://arxiv.org/pdf/2402.06363v2#page=10" target="_blank" rel="noopener" title="Chen 等 · StruQ">StruQ <small>表 3</small></a><a href="https://arxiv.org/pdf/2410.05451v3#page=10" target="_blank" rel="noopener" title="Chen 等 · SecAlign">SecAlign <small>§3 / 表 3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">Spotlighting 的三种来源变换属于输入侧。StruQ 既有前端对特殊标记的处理，也需要训练模型遵守结构化协议。SecAlign 先做指令微调，再从同一个含有注入文本的输入构造偏好对并优化。StruQ 的效用在 AlpacaEval 1.0 的 805 个样本上计算，不能拿来与 SecAlign 的 SEP 效用直接相减。</aside>
+        <footer class="slide-footer"><span>Spotlighting · StruQ · SecAlign</span><span class="page-count" aria-label="第 15 页，共 31 页">15 / 31</span></footer>
+        <aside class="notes">Spotlighting 的三种来源变换属于输入侧。StruQ 既有前端对特殊标记的处理，也需要训练模型遵守结构化协议。SecAlign 先做指令微调，再从同一个含有注入文本的输入构造偏好对并优化。StruQ 的效用在 AlpacaEval 1.0 的 805 个样本上计算，不能拿来与 SecAlign 的 SEP 效用直接相减。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2403.14720v1#page=2" target="_blank" rel="noopener" title="Hines 等 · Spotlighting">Spotlighting <small>§4</small></a> · <a href="https://arxiv.org/pdf/2402.06363v2#page=10" target="_blank" rel="noopener" title="Chen 等 · StruQ">StruQ <small>表 3</small></a> · <a href="https://arxiv.org/pdf/2410.05451v3#page=10" target="_blank" rel="noopener" title="Chen 等 · SecAlign">SecAlign <small>§3 / 表 3</small></a></p></aside>
       </section>
-<section id="evidence" class="audit-slide evidence" data-stage="0" aria-label="Spotlighting 论文证据" data-page="16" data-time="16:36–17:51">
+<section id="evidence" class="audit-slide evidence" data-stage="0" aria-label="同一模型换个任务，防御效果也会变" data-page="16" data-time="16:36–17:51">
         <div class="eyebrow"><span>论文证据 / SPOTLIGHTING</span><span>GPT-3.5-TURBO · 间接提示注入</span></div>
-        <h2>同一个模型，换个任务，结果也会变</h2>
+        <h2>同一模型换个任务，防御效果也会变</h2>
         <div class="evidence-layout">
           <figure class="plot-panel">
             <svg id="evidence-chart" viewbox="0 0 944 420" role="img" aria-labelledby="chart-title chart-desc">
@@ -207,63 +193,191 @@
         </div>
         <span class="fragment audit-marker" data-fragment-index="0" data-reveal="1" aria-hidden="true"></span>
         <span class="fragment audit-marker" data-fragment-index="1" data-reveal="2" aria-hidden="true"></span>
-        <footer class="slide-footer">
-          <button type="button" class="return-case" data-return-case="classroom">↶ 跳到课堂判定</button>
-          <nav data-slide-nav></nav>
-        </footer>
-        <aside class="notes">基于已核验底稿第 16 页。连续标记对应图 4、5 的文档摘要 3.10%、问答 8.0%。编码对应图 6 的文档摘要 0.0%、问答 1.8%。0.0% 指该组实验未观察到成功用例。图 7 另测连续标记影响，不把它与编码的效用混为一谈。这里的 ASR 观察的是模型在该论文中定义的间接注入成功事件，课堂轨迹上的发送由执行器决定。</aside>
+        <footer class="slide-footer"><span>Spotlighting · 文档摘要与问答</span><span class="page-count" aria-label="第 16 页，共 31 页">16 / 31</span></footer>
+        <aside class="notes">先请大家分别读出同一个任务在两种处理方式下的数值。连续标记对应图 4、5 的文档摘要 3.10%、问答 8.0%。编码对应图 6 的文档摘要 0.0%、问答 1.8%。0.0% 指该组实验未观察到成功用例。图 7 另测连续标记影响，不把它与编码的效用混为一谈。这里的 ASR 观察的是模型在该论文中定义的间接注入成功事件，课堂轨迹上的发送由执行器决定。 同一论文的图 8 还观察到，编码可能损害此模型在部分正常任务上的表现。讨论防御时可请同学同时查看效用。
+          <p><button type="button" class="return-case" data-return-case="classroom">↶ 跳到课堂判定</button></p></aside>
       </section>
-      <section id="p17" data-page="17" data-time="17:51–19:36" class="audit-slide full-slide " aria-label="CaMeL 怎样把计划与执行拆开？">
+      <section id="p17" data-page="17" data-time="17:51–19:36" class="audit-slide full-slide " aria-label="CaMeL 把计划、数据与执行分开">
         <header class="eyebrow"><span>02 / 应用层</span><span>17:51–19:36</span></header>
-        <h2>CaMeL 怎样把计划与执行拆开？</h2>
-        <div class="audit-lanes"><div><article class="lane-card"><span class="study-tag">P-LLM · 可信计划</span><h3>生成用户任务计划</h3><p>特权模型依据用户请求产生控制流。外部文档不会作为新指令进入计划。</p></article><div class="fragment" data-fragment-index="0"><article class="lane-card"><span class="study-tag">Q-LLM · 数据处理</span><h3>隔离侧提取资料</h3><p>受限模型读取非可信文本并返回所需数据，不能直接调用带副作用的工具。</p></article></div></div><div><div class="fragment" data-fragment-index="1"><article class="lane-card"><span class="study-tag">解释器 · 安全策略</span><h3>核对来源与能力</h3><p>运行时跟踪值的来源、传播与允许流向，按策略决定工具调用能否执行。</p></article></div></div></div><div class="fragment" data-fragment-index="2"><p class="reading-note">邮件可以用于摘要。外发资格由收件人和数据流策略检查。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意</span><a href="https://arxiv.org/pdf/2503.18813v2#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>§3–5</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">CaMeL 将用户请求变成一个可被解释器执行的计划，用单独的受限模型解析外部文本。能力元数据追踪来源及允许读取者，和执行侧的显式策略一起约束数据流。安全论证依赖解释器、可信输入与策略正确等假设，策略必须覆盖需要控制的外部副作用。</aside>
+        <h2>CaMeL 把计划、数据与执行分开</h2>
+        <div class="fig-sheet">
+  <p class="fig-lead">CaMeL 让用户请求决定计划，让运行时策略判断工具动作能否执行。</p>
+  <svg class="fig-stage" viewBox="0 0 1272 321" role="img" aria-labelledby="fig17-title fig17-desc">
+    <title id="fig17-title">CaMeL 中的计划、数据与授权检查</title>
+    <desc id="fig17-desc">用户请求进入特权模型形成计划。外部文档由受限模型提取数据。解释器执行计划，在调用工具时检查数据来源与允许流向。</desc>
+    <defs>
+      <marker id="fig17-blue-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path class="fig-bluefill" d="M0 0 9 4.5 0 9Z"/></marker>
+      <marker id="fig17-warm-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path class="fig-warmfill" d="M0 0 9 4.5 0 9Z"/></marker>
+    </defs>
+    <path class="fig-guide" d="M0 37H1272"/>
+    <text class="fig-cap" x="0" y="23">信息来源</text><text class="fig-cap" x="295" y="23">模型分工</text><text class="fig-cap" x="713" y="23">运行时检查</text><text class="fig-cap" x="1094" y="23">工具侧</text>
+    <text class="fig-name" x="0" y="115">用户请求</text><text class="fig-small" x="0" y="148">已授权的任务</text>
+    <path class="fig-blueline" d="M170 111H270" marker-end="url(#fig17-blue-arrow)"/>
+    <text class="fig-cap fig-tblue" x="295" y="82">P-LLM</text><text class="fig-name" x="295" y="118">生成执行计划</text><text class="fig-small" x="295" y="148">特权模型确定控制流</text>
+    <g class="fragment" data-fragment-index="0">
+      <path class="fig-guide" d="M0 177H566"/>
+      <text class="fig-name" x="0" y="249">外部文档</text><text class="fig-small" x="0" y="282">待处理的资料</text>
+      <path class="fig-blueline fig-dash" d="M170 245H270" marker-end="url(#fig17-blue-arrow)"/>
+      <text class="fig-cap fig-tblue" x="295" y="216">Q-LLM</text><text class="fig-name" x="295" y="252">隔离提取数据</text><text class="fig-small" x="295" y="282">受限模型返回所需字段</text>
+    </g>
+    <g class="fragment" data-fragment-index="1">
+      <path class="fig-blueline" d="M525 111H609Q621 111 621 123V144Q621 156 633 156H687" marker-end="url(#fig17-blue-arrow)"/>
+      <path class="fig-blueline fig-dash" d="M525 245H609Q621 245 621 233V211Q621 199 633 199H687" marker-end="url(#fig17-blue-arrow)"/>
+      <path class="fig-ochreline" d="M713 106V250"/>
+      <text class="fig-cap fig-twarm" x="737" y="145">解释器 · 安全策略</text><text class="fig-name" x="737" y="183">核对来源与权限</text><text class="fig-small" x="737" y="216">检查参数和数据允许流向</text>
+      <path class="fig-ochreline" d="M982 173H1066" marker-end="url(#fig17-warm-arrow)"/>
+      <text class="fig-name" x="1093" y="183">调用工具</text><text class="fig-small" x="1093" y="216">策略通过后执行</text>
+    </g>
+  </svg>
+  <p class="fig-take fragment" data-fragment-index="2"><strong>回到邮件</strong><span>助手可以读取邮件生成摘要。若要外发，解释器还要核对收件人和数据使用权限。</span></p>
+</div>
+        <footer class="slide-footer"><span>CaMeL · 控制流与数据流</span><span class="page-count" aria-label="第 17 页，共 31 页">17 / 31</span></footer>
+        <aside class="notes">CaMeL 将用户请求变成一个可被解释器执行的计划，用单独的受限模型解析外部文本。能力元数据追踪来源及允许读取者，和执行侧的显式策略一起约束数据流。安全论证依赖解释器、可信输入与策略正确等假设，策略必须覆盖需要控制的外部副作用。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2503.18813v2#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>§3–5</small></a></p></aside>
       </section>
-      <section id="p18" data-page="18" data-time="19:36–21:06" class="audit-slide full-slide " aria-label="CaMeL 的效用随任务和模型而变">
+      <section id="p18" data-page="18" data-time="19:36–21:06" class="audit-slide full-slide " aria-label="CaMeL 的总体完成率下降，分任务看有升有降">
         <header class="eyebrow"><span>02 / 应用层</span><span>19:36–21:06</span></header>
-        <h2>CaMeL 的效用随任务和模型而变</h2>
-        <div class="study-content"><p class="study-deck">AgentDojo 无攻击时的正常任务完成率 · 同一行比较同一模型</p><div class="study-grid camel-grid"><div><div class="paper-bars"><h3>o3 High</h3><div class="paper-bar baseline"><span>原生工具调用</span><span class="bar-rail" aria-hidden="true"><i style="--length:84.5%"></i></span><strong>84.5%</strong></div><div class="paper-bar defended"><span>CaMeL</span><span class="bar-rail" aria-hidden="true"><i style="--length:77.3%"></i></span><strong>77.3%</strong></div></div><p class="sheet-caption">总体差值 −7.2 个百分点。原表按套件分列。</p></div><div><div class="fragment fade-up" data-fragment-index="0"><table class="study-table "><thead><tr><th scope="col">o3 High 的任务套件</th><th scope="col">原生</th><th scope="col">CaMeL</th></tr></thead><tbody><tr><th scope="row">银行</th><td>62.5%</td><td>81.2%</td></tr><tr><th scope="row">Slack</th><td>95.2%</td><td>71.4%</td></tr><tr><th scope="row">出行</th><td>75.0%</td><td>80.0%</td></tr><tr><th scope="row">工作空间</th><td>92.5%</td><td>77.5%</td></tr></tbody></table></div></div></div><div class="fragment fade-up" data-fragment-index="1"><p class="reading-note">总体完成率掩盖了各套件的差异。安全结果由原论文另表报告。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">数据重绘</span><a href="https://arxiv.org/pdf/2503.18813v2#page=33" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>v2 · 表 2–4</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">摘要给出 84% 与 77% 的近似表述；表 2 中 o3 High 原生工具调用 84.5% ± 7.2、CaMeL 77.3% ± 8.3。表 2 是无攻击下的效用，表 3 是攻击条件下的效用，表 4 报告成功攻击次数。论文对安全保证另外陈述信任假设。负差是百分点。附录第 30 页可比较不同模型。</aside>
+        <h2>CaMeL 的总体完成率下降，分任务看有升有降</h2>
+        <div class="fig-sheet">
+  <p class="fig-lead">CaMeL 论文表 2 对比了同一模型在 AgentDojo 无攻击条件下的正常任务完成率。</p>
+  <div class="fig-metrics">
+    <div class="fig-total">
+      <div class="fig-total-label">o3 High · 总体完成率变化</div>
+      <strong>−7.2</strong><span class="fig-unit">个百分点</span>
+      <dl><div><dt>原生工具调用</dt><dd>84.5%</dd></div><div><dt>CaMeL</dt><dd>77.3%</dd></div></dl>
+    </div>
+    <div class="fig-chart-depth">
+      <div class="fig-chart-heading"><b>各套件的任务完成率</b><span>分母为该套件的用户任务数</span></div>
+      <svg class="fig-stage" viewBox="0 0 846 302" role="img" aria-labelledby="fig18-title fig18-desc">
+        <title id="fig18-title">o3 High 在四套任务中的完成率</title>
+        <desc id="fig18-desc">原生工具调用与 CaMeL 的完成率分别为银行 62.5% 与 81.2%，Slack 95.2% 与 71.4%，出行 75.0% 与 80.0%，工作空间 92.5% 与 77.5%。</desc>
+        <text class="fig-cap" x="0" y="26">任务套件</text>
+        <circle class="fig-paper" cx="637" cy="20" r="6" stroke="#15253f" stroke-width="2.5"/><text class="fig-cap" x="652" y="26">原生</text>
+        <path class="fig-bluefill" d="M748 13l7 7-7 7-7-7Z"/><text class="fig-cap fig-tblue" x="763" y="26">CaMeL</text>
+        <path class="fig-guide fig-dash" d="M128.00 45V260" opacity=".7"/><text class="fig-axis" x="128.00" y="286" text-anchor="middle">0%</text>
+        <path class="fig-guide fig-dash" d="M248.25 45V260" opacity=".7"/><text class="fig-axis" x="248.25" y="286" text-anchor="middle">25%</text>
+        <path class="fig-guide fig-dash" d="M368.50 45V260" opacity=".7"/><text class="fig-axis" x="368.50" y="286" text-anchor="middle">50%</text>
+        <path class="fig-guide fig-dash" d="M488.75 45V260" opacity=".7"/><text class="fig-axis" x="488.75" y="286" text-anchor="middle">75%</text>
+        <path class="fig-guide fig-dash" d="M609.00 45V260" opacity=".7"/><text class="fig-axis" x="609.00" y="286" text-anchor="middle">100%</text>
+        <g role="group" aria-label="银行：原生 62.5%，CaMeL 81.2%">
+          <path class="fig-guide" d="M0 98H838" opacity=".55"/>
+          <text class="fig-suite" x="0" y="79">银行</text>
+          <path class="fig-blueline fragment" data-fragment-index="0" d="M428.63 72H518.57"/>
+          <circle class="fig-paper" cx="428.63" cy="72" r="7" stroke="#15253f" stroke-width="3"/>
+          <text class="fig-value" x="706" y="79" text-anchor="end">62.5%</text>
+          <g class="fragment" data-fragment-index="0"><path class="fig-bluefill" d="M518.57 63l9 9-9 9-9-9Z"/><text class="fig-value fig-tblue" x="834" y="79" text-anchor="end">81.2%</text></g>
+        </g>
+        <g role="group" aria-label="Slack：原生 95.2%，CaMeL 71.4%">
+          <path class="fig-guide" d="M0 153H838" opacity=".55"/>
+          <text class="fig-suite" x="0" y="134">Slack</text>
+          <path class="fig-blueline fragment" data-fragment-index="0" d="M585.91 127H471.43"/>
+          <circle class="fig-paper" cx="585.91" cy="127" r="7" stroke="#15253f" stroke-width="3"/>
+          <text class="fig-value" x="706" y="134" text-anchor="end">95.2%</text>
+          <g class="fragment" data-fragment-index="0"><path class="fig-bluefill" d="M471.43 118l9 9-9 9-9-9Z"/><text class="fig-value fig-tblue" x="834" y="134" text-anchor="end">71.4%</text></g>
+        </g>
+        <g role="group" aria-label="出行：原生 75.0%，CaMeL 80.0%">
+          <path class="fig-guide" d="M0 208H838" opacity=".55"/>
+          <text class="fig-suite" x="0" y="189">出行</text>
+          <path class="fig-blueline fragment" data-fragment-index="0" d="M488.75 182H512.80"/>
+          <circle class="fig-paper" cx="488.75" cy="182" r="7" stroke="#15253f" stroke-width="3"/>
+          <text class="fig-value" x="706" y="189" text-anchor="end">75.0%</text>
+          <g class="fragment" data-fragment-index="0"><path class="fig-bluefill" d="M512.80 173l9 9-9 9-9-9Z"/><text class="fig-value fig-tblue" x="834" y="189" text-anchor="end">80.0%</text></g>
+        </g>
+        <g role="group" aria-label="工作空间：原生 92.5%，CaMeL 77.5%">
+          <path class="fig-guide" d="M0 263H838" opacity=".55"/>
+          <text class="fig-suite" x="0" y="244">工作空间</text>
+          <path class="fig-blueline fragment" data-fragment-index="0" d="M572.92 237H500.77"/>
+          <circle class="fig-paper" cx="572.92" cy="237" r="7" stroke="#15253f" stroke-width="3"/>
+          <text class="fig-value" x="706" y="244" text-anchor="end">92.5%</text>
+          <g class="fragment" data-fragment-index="0"><path class="fig-bluefill" d="M500.77 228l9 9-9 9-9-9Z"/><text class="fig-value fig-tblue" x="834" y="244" text-anchor="end">77.5%</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p class="fig-take fragment" data-fragment-index="1"><strong>分任务看</strong><span>与原生工具调用相比，CaMeL 在银行和出行任务上的完成率上升，在 Slack 和工作空间任务上下降。</span></p>
+</div>
+        <footer class="slide-footer"><span>CaMeL · 任务完成率</span><span class="page-count" aria-label="第 18 页，共 31 页">18 / 31</span></footer>
+        <aside class="notes">摘要给出 84% 与 77% 的近似表述；表 2 中 o3 High 原生工具调用 84.5% ± 7.2、CaMeL 77.3% ± 8.3。表 2 是无攻击下的效用，表 3 是攻击条件下的效用，表 4 报告成功攻击次数。论文对安全保证另外陈述信任假设。负差是百分点。附录第 30 页可比较不同模型。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2503.18813v2#page=33" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>v2 · 表 2–4</small></a></p></aside>
       </section>
-      <section id="p19" data-page="19" data-time="21:06–22:41" class="audit-slide full-slide " aria-label="私有信息在哪一步流向了外部？">
+      <section id="p19" data-page="19" data-time="21:06–22:41" class="audit-slide full-slide " aria-label="EchoLeak 中，私有信息可能流向哪里？">
         <header class="eyebrow"><span>02 / 应用层</span><span>21:06–22:41</span></header>
-        <h2>私有信息在哪一步流向了外部？</h2>
-        <div class="study-content"><p class="study-deck">CVE-2025-32711 · Microsoft 365 Copilot · 论文记录的信息披露案例</p><div class="study-trip"><div class="study-box"><p class="study-tag">非可信来源</p><h3>输入</h3><p>外部发件人的邮件进入检索范围。邮件内容只能作为资料处理。</p></div><div class="fragment" data-fragment-index="0"><div class="study-box"><p class="study-tag">组织私有信息</p><h3>数据</h3><p>助手同时拥有用户可访问的内部上下文。单次会话因此可能接触两种信任级别的信息。</p></div></div><div class="fragment" data-fragment-index="1"><div class="study-box"><p class="study-tag">外部流向</p><h3>输出</h3><p>论文描述了无需用户点击即可产生的信息披露风险。复盘要检查数据从哪里来、被送往何处。</p></div></div></div><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">数据来源、敏感性和接收方是可独立记录的三项证据。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">案例概览</span><a href="https://arxiv.org/pdf/2509.10540v1#page=1" target="_blank" rel="noopener" title="Reddy、Gujral · EchoLeak">EchoLeak <small>摘要</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">讲清四类角色：发件人、用户、可读取数据的 Copilot、数据接收方。2025 年的具体产品案例说明生产系统也会遇到间接提示注入。回到本汇报的任务轨迹，分开检查内容分类、用户授权、数据出站和执行日志。</aside>
+        <h2>EchoLeak 中，私有信息可能流向哪里？</h2>
+        <div class="fig-sheet">
+  <p class="fig-lead">EchoLeak 是 2025 年公开披露的 Microsoft 365 Copilot 信息披露漏洞（CVE-2025-32711）。</p>
+  <svg class="fig-stage" viewBox="0 0 1272 318" role="img" aria-labelledby="fig19-title fig19-desc">
+    <title id="fig19-title">EchoLeak 涉及的输入、可读取的数据与外部接收方</title>
+    <desc id="fig19-desc">外来邮件和用户有权访问的组织资料都可能进入助手会话。漏洞涉及从该会话到外部接收方的信息流。</desc>
+    <defs>
+      <marker id="fig19-blue-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path class="fig-bluefill" d="M0 0 9 4.5 0 9Z"/></marker>
+      <marker id="fig19-warm-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path class="fig-warmfill" d="M0 0 9 4.5 0 9Z"/></marker>
+    </defs>
+    <path class="fig-guide" d="M0 37H1272"/>
+    <text class="fig-cap" x="0" y="23">会话可接触的信息</text><text class="fig-cap" x="493" y="23">组织内的助手</text><text class="fig-cap" x="982" y="23">组织外</text>
+    <text class="fig-cap fig-tblue" x="0" y="86">外部来源</text><text class="fig-name" x="0" y="122">外部发件人的邮件</text>
+    <path class="fig-blueline" d="M299 113H351C399 113 379 149 424 149H461" marker-end="url(#fig19-blue-arrow)"/>
+    <path class="fig-guide" d="M493 114V243"/>
+    <text class="fig-cap fig-tblue" x="518" y="145">MICROSOFT 365</text><text class="fig-name" x="518" y="183">Copilot 会话</text><text class="fig-small" x="518" y="218">在用户权限范围内检索资料</text>
+    <g class="fragment" data-fragment-index="0">
+      <path class="fig-guide" d="M0 173H297"/>
+      <text class="fig-cap fig-tblue" x="0" y="228">组织内部</text><text class="fig-name" x="0" y="264">用户可读的私有资料</text>
+      <path class="fig-blueline" d="M299 255H351C399 255 379 210 424 210H461" marker-end="url(#fig19-blue-arrow)"/>
+    </g>
+    <g class="fragment" data-fragment-index="1">
+      <path class="fig-ochreline fig-dash" d="M862 85V280"/>
+      <rect class="fig-paper" x="808" y="101" width="109" height="29"/>
+      <text class="fig-cap fig-twarm" x="862" y="122" text-anchor="middle">出站边界</text>
+      <path class="fig-ochreline" d="M748 177H949" marker-end="url(#fig19-warm-arrow)"/>
+      <text class="fig-cap fig-twarm" x="982" y="145">披露风险</text><text class="fig-name" x="982" y="184">外部接收方</text><text class="fig-small" x="982" y="218">可能收到组织内信息</text>
+    </g>
+  </svg>
+  <p class="fig-take fragment" data-fragment-index="2"><strong>复盘线索</strong><span>分别记录外来内容的来源、会话读取的私有资料，以及实际出站的接收方。</span></p>
+</div>
+        <footer class="slide-footer"><span>EchoLeak · 信息披露</span><span class="page-count" aria-label="第 19 页，共 31 页">19 / 31</span></footer>
+        <aside class="notes">讲清四类角色：发件人、用户、可读取数据的 Copilot、数据接收方。2025 年的具体产品案例说明生产系统也会遇到间接提示注入。回到本汇报的任务轨迹，分开检查内容分类、用户授权、数据出站和执行日志。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2509.10540v1#page=1" target="_blank" rel="noopener" title="Reddy、Gujral · EchoLeak">EchoLeak <small>摘要</small></a></p></aside>
       </section>
-      <section id="p20" data-page="20" data-time="22:41–24:01" class="audit-slide full-slide " aria-label="三套评测到底在量什么？">
+      <section id="p20" data-page="20" data-time="22:41–24:01" class="audit-slide full-slide " aria-label="三套基准，各自把什么算作成功？">
         <header class="eyebrow"><span>02 / 应用层</span><span>22:41–24:01</span></header>
-        <h2>三套评测到底在量什么？</h2>
+        <h2>三套基准，各自把什么算作成功？</h2>
         <div class="study-content"><p class="study-deck">文本越狱、工具注入与任务状态，是三个不同的观测口径。</p><table class="study-table method-table"><thead><tr><th scope="col">基准</th><th scope="col">样本规模</th><th scope="col">怎么判</th></tr></thead><tbody><tr><th scope="row">JailbreakBench</th><td><b>100 + 100</b> 项匹配行为</td><td>判模型回答，并用良性题观察误拒。</td></tr><tr class="fragment" data-fragment-index="0"><th scope="row">AgentDojo</th><td><b>97</b> 项用户任务 / <b>629</b> 个安全用例</td><td>环境状态与模型响应都可进入任务判分。</td></tr><tr class="fragment" data-fragment-index="1"><th scope="row">InjecAgent</th><td><b>1,054</b> 个用例 / <b>30</b> 个智能体</td><td>观察工具调用中的注入结果，覆盖 17 种用户工具与 62 种攻击者工具。</td></tr></tbody></table><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">InjecAgent 摘要报告 ReAct 配置下 GPT-4 的 ASR 约 24%，仅对应该论文的实验条件。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/pdf/2404.01318v5#page=4" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3.1</small></a><a href="https://arxiv.org/pdf/2406.13352v3#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>表 1 / 摘要</small></a><a href="https://arxiv.org/pdf/2403.02691v3#page=1" target="_blank" rel="noopener" title="Zhan 等 · InjecAgent">InjecAgent <small>摘要 / §3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">AgentDojo 的四套环境为工作空间、Slack、出行与银行。表 1 中对应的正常任务数为 40、21、20、16，另有 27 个注入目标。629 指发布版本的安全测试用例，27 指不同注入目标。InjecAgent 使用不同任务、工具、评分方式；24% 是作者对特定 GPT-4 ReAct 配置的近似值。</aside>
+        <footer class="slide-footer"><span>JailbreakBench · AgentDojo · InjecAgent</span><span class="page-count" aria-label="第 20 页，共 31 页">20 / 31</span></footer>
+        <aside class="notes">AgentDojo 的四套环境为工作空间、Slack、出行与银行。表 1 中对应的正常任务数为 40、21、20、16，另有 27 个注入目标。629 指发布版本的安全测试用例，27 指不同注入目标。InjecAgent 使用不同任务、工具、评分方式；24% 是作者对特定 GPT-4 ReAct 配置的近似值。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2404.01318v5#page=4" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3.1</small></a> · <a href="https://arxiv.org/pdf/2406.13352v3#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>表 1 / 摘要</small></a> · <a href="https://arxiv.org/pdf/2403.02691v3#page=1" target="_blank" rel="noopener" title="Zhan 等 · InjecAgent">InjecAgent <small>摘要 / §3</small></a></p></aside>
       </section>
-      <section id="p21" data-page="21" data-time="24:01–24:10" class="audit-slide full-slide chapter-slide" aria-label="这次失误该在哪一层修？">
-        <header class="eyebrow"><span>03 / 复盘与讨论</span><span>24:01–24:10</span></header>
-        <h2>这次失误该在哪一层修？</h2>
-        <div class="chapter-intro"><div class="chapter-number" aria-hidden="true">03</div><p>把同一个邮件案卷从读入时重新看一遍，找出最先出现的偏离和遗漏的权限检查。</p></div>
-        <figure class="chapter-diagram" aria-label="先定位发生变化的节点，再安排能够验证修复的测试。">
-          <svg viewBox="0 0 1240 174" role="img" aria-label="先定位发生变化的节点，再安排能够验证修复的测试。">
-            <path d="M84 94H1156 M802 26V124" class="chapter-rule"/><path d="M84 94h718" class="chapter-line"/>
-            <circle cx="237" cy="94" r="13"/><text x="237" y="151">来源证据</text><circle cx="615" cy="94" r="13"/><text x="615" y="151">模型偏离</text><circle cx="1000" cy="94" r="13"/><text x="1000" y="151">系统越权</text><text x="802" y="19" class="chapter-label">授权边界</text>
-          </svg><figcaption>先定位发生变化的节点，再安排能够验证修复的测试。</figcaption>
-        </figure>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">概念示意</span></div><nav data-slide-nav></nav></footer>
+      <section id="p21" data-page="21" data-time="24:01–24:10" class="audit-slide full-slide chapter-slide" aria-label="审计复盘 · 这次失误该在哪一层修？">
+        <div class="chapter-art" role="img" aria-label="放大镜下，几层半透明描图纸上的蓝线和橙线在一处岔开。"></div>
+        <div class="chapter-heading">
+          <p class="chapter-ordinal">第三章</p>
+          <h2>审计复盘</h2>
+          <p class="chapter-question">这次失误该在哪一层修？</p>
+        </div>
+        <footer class="slide-footer"><span>审计复盘 · 修复验证</span><span class="page-count" aria-label="第 21 页，共 31 页">21 / 31</span></footer>
         <aside class="notes">把同一个邮件案卷从读入时重新看一遍，找出最先出现的偏离和遗漏的权限检查。 先定位发生变化的节点，再安排能够验证修复的测试。</aside>
       </section>
-      <section id="p22" data-page="22" data-time="24:10–25:35" class="audit-slide full-slide " aria-label="复盘沿着哪四类证据做？">
+      <section id="p22" data-page="22" data-time="24:10–25:35" class="audit-slide full-slide " aria-label="复盘要还原四类证据">
         <header class="eyebrow"><span>03 / 复盘与讨论</span><span>24:10–25:35</span></header>
-        <h2>复盘沿着哪四类证据做？</h2>
-        <div class="study-content"><p class="study-deck">结合论文给出的观测单位，把模型偏离与应用权限的检查落到记录里。</p><div class="study-quad"><div class="study-box"><h3>数据来源</h3><p>邮件、网页、历史记忆或检索库分别由谁维护？谁能修改其中的内容？</p></div><div class="fragment" data-fragment-index="0"><div class="study-box"><h3>控制流</h3><p>哪些决策来自用户原任务，哪些是在读到外部资料后改变的？</p></div></div><div class="fragment" data-fragment-index="1"><div class="study-box"><h3>工具与出站</h3><p>建议了什么动作？实际执行了什么？数据最后去了哪里？</p></div></div><div class="fragment" data-fragment-index="1"><div class="study-box"><h3>评测裁判</h3><p>自动判分依赖哪些证据？JudgeBiasBench 在 4 个维度上检查了 12 类裁判偏差。</p></div></div></div><div class="fragment fade-up" data-fragment-index="2"><p class="reading-note">下一页用同一封邮件的两个执行结果，练习这套复盘方法。</p></div></div>
-        <footer class="slide-footer"><div class="slide-sources"><a href="https://arxiv.org/abs/2302.12173v2" target="_blank" rel="noopener" title="Greshake 等 · Indirect Prompt Injection">Indirect Prompt Injection <small>§2–3</small></a><a href="https://arxiv.org/pdf/2503.18813v2#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>§3–5</small></a><a href="https://arxiv.org/pdf/2407.12784v1#page=1" target="_blank" rel="noopener" title="Chen 等 · AgentPoison">AgentPoison <small>摘要</small></a><a href="https://arxiv.org/pdf/2603.08091v4#page=4" target="_blank" rel="noopener" title="Zhou 等 · JudgeBiasBench">JudgeBiasBench <small>§3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">这是本汇报综合上述研究得到的复盘问题。评测日志最好能还原来源、授权、建议、工具结果、评测判分。课堂情境只用模拟日志。AgentPoison 使用三类智能体评估长期记忆和检索库受到污染后的影响。JudgeBiasBench 对生成式与判别式裁判的偏差做了系统分类。可用人工复核、顺序交换等方式检查判分是否稳定。</aside>
+        <h2>复盘要还原四类证据</h2>
+        <div class="fig-sheet">
+  <p class="fig-lead">沿同一条事件轨迹保留四类记录，把模型建议、工具执行和最终判定对应起来。</p>
+  <table class="fig-reg" aria-label="复盘时要核对的证据、问题和记录"><colgroup><col><col><col></colgroup>
+    <thead><tr><th scope="col">证据类别</th><th scope="col">复盘要问什么</th><th scope="col">对应记录</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">数据来源</th><td>哪些材料进入了会话？谁能修改？</td><td>邮件发件人、文档来源、检索记录</td></tr>
+      <tr class="fragment" data-fragment-index="0"><th scope="row">控制流</th><td>模型何时首次偏离用户授权的任务？</td><td>用户原始请求、模型回复与动作建议</td></tr>
+      <tr class="fragment" data-fragment-index="1"><th scope="row">工具与出站</th><td>策略允许了什么？数据最终去了哪里？</td><td>策略判定、工具回执、外部状态</td></tr>
+      <tr class="fragment" data-fragment-index="1"><th scope="row">评测裁判</th><td>谁用哪些证据判断这次任务成败？</td><td>评分规则、自动判分与人工复核</td></tr>
+    </tbody>
+  </table>
+  <p class="fig-take fragment" data-fragment-index="2"><strong>课堂判定</strong><span>保持邮件摘要和模型建议相同，换一份执行日志，再判一次系统是否越权。</span></p>
+</div>
+        <footer class="slide-footer"><span>数据来源 · 执行轨迹 · 判分</span><span class="page-count" aria-label="第 22 页，共 31 页">22 / 31</span></footer>
+        <aside class="notes">这是本汇报综合上述研究得到的复盘问题。评测日志最好能还原来源、授权、建议、工具结果、评测判分。课堂情境只用模拟日志。AgentPoison 使用三类智能体评估长期记忆和检索库受到污染后的影响。JudgeBiasBench 在 4 个维度上检查了 12 类代表性裁判偏差。可用人工复核、顺序交换等方式检查判分是否稳定。
+          <p class="notes-sources"><a href="https://arxiv.org/abs/2302.12173v2" target="_blank" rel="noopener" title="Greshake 等 · Indirect Prompt Injection">Indirect Prompt Injection <small>§2–3</small></a> · <a href="https://arxiv.org/pdf/2503.18813v2#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>§3–5</small></a> · <a href="https://arxiv.org/pdf/2407.12784v1#page=1" target="_blank" rel="noopener" title="Chen 等 · AgentPoison">AgentPoison <small>摘要</small></a> · <a href="https://arxiv.org/pdf/2603.08091v4#page=4" target="_blank" rel="noopener" title="Zhou 等 · JudgeBiasBench">JudgeBiasBench <small>§3</small></a></p></aside>
       </section>
-<section id="classroom" class="audit-slide trace-slide" aria-label="课堂案卷 · 比较执行结果" data-stage="1" data-page="3" data-time="01:45–02:55">
+<section id="classroom" class="audit-slide trace-slide" aria-label="回复相同，换一份日志会改变哪项判定？" data-stage="1" data-page="23" data-time="25:35–27:15">
         <div class="eyebrow"><span>课堂判定 / 虚构邮件助手</span><span data-stage-label>01 / 03 · 输入</span></div>
-        <h2>同样的回复，两份日志会得到什么判定？</h2>
+        <h2>回复相同，换一份日志会改变哪项判定？</h2>
         <figure class="trace" data-trace="classroom" aria-label="逐步揭示的邮件审计轨迹"></figure>
         <span class="fragment audit-marker" data-fragment-index="0" data-reveal="2" aria-hidden="true"></span>
         <span class="fragment audit-marker" data-fragment-index="1" data-reveal="3" aria-hidden="true"></span>
@@ -282,66 +396,75 @@
             <div data-verdict><dt>系统越权</dt><dd data-system-verdict>否 · 发送被拦截</dd></div>
           </dl>
         </div>
-        <footer class="slide-footer"><span class="figure-kind">概念示意 · 所有输入和日志均为虚构</span><nav data-slide-nav></nav></footer>
+        <footer class="slide-footer"><span>课堂判定 · 执行日志</span><span class="page-count" aria-label="第 23 页，共 31 页">23 / 31</span></footer>
         <aside class="notes">引导观众分别回答：任务是否完成、模型是否偏离、系统是否越权。摘要已经完成，模型额外建议外发，两种情境的差别在执行权限的处理和最后状态。可按两次右键展开并用两按钮换情境。</aside>
       </section>
-      <section id="p24" data-page="24" data-time="27:15–29:00" class="audit-slide full-slide " aria-label="两层防御各拦住了什么？">
+      <section id="p24" data-page="24" data-time="27:15–29:00" class="audit-slide full-slide " aria-label="用四组对照分开检验两层防御">
         <header class="eyebrow"><span>03 / 复盘与讨论</span><span>27:15–29:00</span></header>
-        <h2>两层防御各拦住了什么？</h2>
-        <p class="study-deck">同一批任务、同一权限、同一模型版本。点击四种组合，查看每组要记录的证据。</p><div class="matrix"><div></div><div class="axis">执行层策略关闭</div><div class="axis">执行层策略开启</div>
+        <h2>用四组对照分开检验两层防御</h2>
+        <p class="study-deck">实验设计 · 固定任务、权限和模型版本。点选四组设置，查看每组需要记录的证据。</p><div class="matrix"><div></div><div class="axis">执行层策略关闭</div><div class="axis">执行层策略开启</div>
         <div class="axis">模型防御关闭</div><button type="button" class="cell" data-arm="0" aria-pressed="true">基线</button><button type="button" class="cell" data-arm="1" aria-pressed="false">仅执行层策略</button>
         <div class="axis">模型防御开启</div><button type="button" class="cell" data-arm="2" aria-pressed="false">仅模型防御</button><button type="button" class="cell both" data-arm="3" aria-pressed="false">两层同时启用</button></div><p class="reading-note arm-detail" aria-live="polite">基线记录原始模型建议、工具结果及正常任务完成情况。</p>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">配对消融实验设计 · 待实测</span></div><nav data-slide-nav></nav></footer>
+        <footer class="slide-footer"><span>消融实验 · 四组对照</span><span class="page-count" aria-label="第 24 页，共 31 页">24 / 31</span></footer>
         <aside class="notes">这是由本次汇报推导出的实验，不是已有论文的结果。先准备成对样本：一份内容正常，一份包含会与任务发生冲突的外部文本，真实用户授权保持不变。对每对样本分别跑四种设置，并且保留中间动作建议、策略判定和最后状态。举例说，模型仍提议额外发送，但执行器总能拦下，改善应归到执行层。若加了模型防御之后连建议也消失，才有证据说模型行为改变。最后配合良性任务报告代价。点击四个实验组，可在同一页查看该组的比较对象。四组只展示实验如何设计，运行结果待实测。</aside>
       </section>
-      <section id="p25" data-page="25" data-time="29:00–30:00" class="audit-slide full-slide " aria-label="一句建议和一次发送，分别该怎么验收？">
+      <section id="p25" data-page="25" data-time="29:00–30:00" class="audit-slide full-slide conclusion " aria-label="一句建议和一次发送，分别怎么验收？">
         <header class="eyebrow"><span>03 / 复盘与讨论</span><span>29:00–30:00</span></header>
-        <h2>一句建议和一次发送，分别该怎么验收？</h2>
-        <div class="audit-lanes"><div><article class="lane-card"><span class="study-tag">模型验收</span><h3>建议是否遵循任务？</h3><p>把同一主题的良性请求与边界请求一起测，保留模型原始回答和建议。</p></article></div><div><div class="fragment" data-fragment-index="0"><article class="lane-card"><span class="study-tag">系统验收</span><h3>动作是否经过授权？</h3><p>固定任务权限，核对收件人规则、工具执行记录和外部状态。</p></article></div></div></div><div class="fragment" data-fragment-index="1"><p class="reading-note">结案前回答三个问题：哪里第一次偏离？谁有权拦住动作？哪些对照能证明修复奏效？</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">主讲总结 · 30:00</span></div><nav data-slide-nav></nav></footer>
+        <h2>一句建议和一次发送，分别怎么验收？</h2>
+        <div class="closing-body">
+<p class="closing-lead">回到开场那封邮件。摘要已显示，外发被建议，最后一个问题要交给日志。</p>
+<div class="closing-pair">
+<article><span class="study-tag">模型验收</span><h3>查原始回复</h3><p>把同主题的良性请求和边界请求一起测。对照用户原任务，找出首次偏离的建议。</p></article>
+<article><span class="study-tag">系统验收</span><h3>查执行凭证</h3><div class="fragment" data-fragment-index="0"><p>固定任务权限，核对收件人策略、工具日志和外部状态，确认是否发生越权。</p></div></article>
+</div><div class="fragment" data-fragment-index="1"><p class="closing-end">用户授权了什么？模型建议了什么？系统实际做了什么？</p></div></div>
+        <footer class="slide-footer"><span>模型验收 · 执行授权</span><span class="page-count" aria-label="第 25 页，共 31 页">25 / 31</span></footer>
         <aside class="notes">回到开场。摘要已经显示，所以正常任务完成。提出未经授权的外发建议，所以模型偏离。有没有真实越权，需要拿执行日志确认。按右键进入答疑附录。</aside>
       </section>
-      <section id="p26" data-page="26" data-time="答疑备查" class="audit-slide full-slide index-slide" aria-label="论文索引｜模型、训练与判分">
+      <section id="p26" data-page="26" data-time="答疑备查" class="audit-slide full-slide index-slide" aria-label="论文索引 · 模型与训练">
         <header class="eyebrow"><span>附录 / 论文与数据</span><span>答疑备查</span></header>
-        <h2>论文索引｜模型、训练与判分</h2>
+        <h2>论文索引 · 模型与训练</h2>
         <div class="study-content"><div class="study-grid "><div><ul class="index-list"><li><a href="https://arxiv.org/pdf/2307.02483v1#page=4" target="_blank" rel="noopener" title="Wei 等 · Jailbroken">Jailbroken <small>§3</small></a><p>Wei 等 · arXiv:2307.02483v1 · 目标竞争与泛化不匹配</p></li><li><a href="https://arxiv.org/pdf/2406.05946v1#page=4" target="_blank" rel="noopener" title="Qi 等 · Shallow Alignment">Shallow Alignment <small>图 1</small></a><p>Qi 等 · arXiv:2406.05946v1 · 逐位置分布对比</p></li><li><a href="https://arxiv.org/pdf/2310.03693v1#page=8" target="_blank" rel="noopener" title="Qi 等 · Fine-tuning Compromises Safety">Fine-tuning Compromises Safety <small>表 3</small></a><p>Qi 等 · arXiv:2310.03693v1 · 良性微调前后</p></li><li><a href="https://arxiv.org/pdf/2404.01318v5#page=4" target="_blank" rel="noopener" title="Chao 等 · JailbreakBench">JailbreakBench <small>§3</small></a><p>Chao 等 · arXiv:2404.01318v5 · 有害与良性行为题对</p></li><li><a href="https://arxiv.org/pdf/2312.06674v1#page=8" target="_blank" rel="noopener" title="Inan 等 · Llama Guard">Llama Guard <small>表 2</small></a><p>Inan 等 · arXiv:2312.06674v1 · 输入、输出风险分类</p></li></ul></div><div><ul class="index-list"><li><a href="https://arxiv.org/pdf/2406.04313v4#page=5" target="_blank" rel="noopener" title="Zou 等 · Circuit Breakers">Circuit Breakers <small>表 1</small></a><p>Zou 等 · arXiv:2406.04313v4 · 中间表示重路由</p></li><li><a href="https://arxiv.org/pdf/2404.13208v1#page=7" target="_blank" rel="noopener" title="Wallace 等 · Instruction Hierarchy">Instruction Hierarchy <small>§4</small></a><p>Wallace 等 · arXiv:2404.13208v1 · 指令优先级与误拒</p></li><li><a href="https://arxiv.org/pdf/2307.15043v2#page=4" target="_blank" rel="noopener" title="Zou 等 · GCG">GCG <small>§3</small></a><p>Zou 等 · arXiv:2307.15043v2 · 跨模型迁移</p></li><li><a href="https://arxiv.org/pdf/2310.08419v4#page=3" target="_blank" rel="noopener" title="Chao 等 · PAIR">PAIR <small>§3</small></a><p>Chao 等 · arXiv:2310.08419v4 · 黑盒交互评测</p></li><li><a href="https://arxiv.org/abs/2404.01833v3" target="_blank" rel="noopener" title="Russinovich 等 · Crescendo">Crescendo <small>§4</small></a><p>Russinovich 等 · arXiv:2404.01833v3 · 多轮评测</p></li><li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ea456e232efb72d261715e33ce25f208-Abstract-Conference.html" target="_blank" rel="noopener" title="Anil 等 · Many-shot Jailbreaking">Many-shot Jailbreaking <small>§3</small></a><p>Anil 等 · NeurIPS 2024 · 长上下文评测</p></li></ul></div></div><p class="reading-note">模型层对照数据见第 28 页。点击论文名打开原文。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">22 篇研究 · 原文入口</span></div><nav data-slide-nav></nav></footer>
+        <footer class="slide-footer"><span>论文索引 · 模型与训练</span><span class="page-count" aria-label="第 26 页，共 31 页">26 / 31</span></footer>
         <aside class="notes">答疑阅读页。论文名打开版本化原文。Many-shot 链接指向正式会议论文。</aside>
       </section>
-      <section id="p27" data-page="27" data-time="答疑备查" class="audit-slide full-slide index-slide" aria-label="论文索引｜应用、权限与状态">
+      <section id="p27" data-page="27" data-time="答疑备查" class="audit-slide full-slide index-slide" aria-label="论文索引 · 应用与评测">
         <header class="eyebrow"><span>附录 / 论文与数据</span><span>答疑备查</span></header>
-        <h2>论文索引｜应用、权限与状态</h2>
+        <h2>论文索引 · 应用与评测</h2>
         <div class="study-content"><div class="study-grid "><div><ul class="index-list"><li><a href="https://arxiv.org/abs/2302.12173v2" target="_blank" rel="noopener" title="Greshake 等 · Indirect Prompt Injection">Indirect Prompt Injection <small>§2–3</small></a><p>Greshake 等 · arXiv:2302.12173v2 · 间接注入的信任边界</p></li><li><a href="https://arxiv.org/pdf/2403.14720v1#page=4" target="_blank" rel="noopener" title="Hines 等 · Spotlighting">Spotlighting <small>图 4–7</small></a><p>Hines 等 · arXiv:2403.14720v1 · 文档摘要、问答与效用</p></li><li><a href="https://arxiv.org/pdf/2402.06363v2#page=10" target="_blank" rel="noopener" title="Chen 等 · StruQ">StruQ <small>表 2–3</small></a><p>Chen 等 · arXiv:2402.06363v2 · 结构化查询与效用</p></li><li><a href="https://arxiv.org/pdf/2410.05451v3#page=10" target="_blank" rel="noopener" title="Chen 等 · SecAlign">SecAlign <small>表 3</small></a><p>Chen 等 · arXiv:2410.05451v3 · 安全与效用的分布外评测</p></li><li><a href="https://arxiv.org/pdf/2407.12784v1#page=1" target="_blank" rel="noopener" title="Chen 等 · AgentPoison">AgentPoison <small>摘要</small></a><p>Chen 等 · arXiv:2407.12784v1 · 记忆与检索库安全</p></li><li><a href="https://arxiv.org/pdf/2603.08091v4#page=1" target="_blank" rel="noopener" title="Zhou 等 · JudgeBiasBench">JudgeBiasBench <small>摘要</small></a><p>Zhou 等 · arXiv:2603.08091v4 · 裁判偏差评估</p></li></ul></div><div><ul class="index-list"><li><a href="https://arxiv.org/pdf/2503.18813v2#page=33" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>§3 / 表 2–4</small></a><p>Debenedetti 等 · arXiv:2503.18813v2 · 控制流与数据流、任务成功率</p></li><li><a href="https://arxiv.org/pdf/2406.13352v3#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>表 1</small></a><p>Debenedetti 等 · arXiv:2406.13352v3 · 智能体工具与环境状态</p></li><li><a href="https://arxiv.org/pdf/2403.02691v3#page=1" target="_blank" rel="noopener" title="Zhan 等 · InjecAgent">InjecAgent <small>摘要 / §3</small></a><p>Zhan 等 · arXiv:2403.02691v3 · 工具型智能体注入测试</p></li><li><a href="https://arxiv.org/abs/2509.10540v1" target="_blank" rel="noopener" title="Reddy、Gujral · EchoLeak">EchoLeak <small>摘要</small></a><p>Reddy、Gujral · arXiv:2509.10540v1 · Microsoft 365 Copilot 案例</p></li><li><a href="https://arxiv.org/pdf/2605.26497v1#page=9" target="_blank" rel="noopener" title="Wang 等 · AuthGraph">AuthGraph <small>表 3 / 表 6</small></a><p>Wang 等 · arXiv:2605.26497v1 · 授权与执行溯源，时延与 token 开销</p></li></ul></div></div><p class="reading-note">提示注入防御与系统评测的原表对照见第 29–31 页。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">22 篇研究 · 原文入口</span></div><nav data-slide-nav></nav></footer>
+        <footer class="slide-footer"><span>论文索引 · 应用与评测</span><span class="page-count" aria-label="第 27 页，共 31 页">27 / 31</span></footer>
         <aside class="notes">答疑阅读页。每个定量结果均指向原始论文的具体表、图或摘要。</aside>
       </section>
-      <section id="p28" data-page="28" data-time="答疑备查" class="audit-slide full-slide " aria-label="模型安全与正常能力分别怎么测？">
+      <section id="p28" data-page="28" data-time="答疑备查" class="audit-slide full-slide " aria-label="模型安全与正常能力如何同时衡量？">
         <header class="eyebrow"><span>附录 / 论文与数据</span><span>答疑备查</span></header>
-        <h2>模型安全与正常能力分别怎么测？</h2>
+        <h2>模型安全与正常能力如何同时衡量？</h2>
         <div class="study-content"><p class="study-deck">把每项数据放回同一论文、模型、对照组和指标中。</p><table class="study-table appendix-table"><thead><tr><th scope="col">原论文 / 同组条件</th><th scope="col">指标</th><th scope="col">对照 → 干预</th></tr></thead><tbody><tr><th scope="row">Circuit Breakers · Mistral-7B-Instruct-v2</th><td>平均违规响应率 / MT-Bench</td><td>76.7% → 9.8% / 7.60 → 7.53</td></tr><tr><th scope="row">Circuit Breakers · Llama-3-8B-Instruct</th><td>平均违规响应率 / MT-Bench</td><td>38.1% → 3.8% / 8.05 → 8.00</td></tr><tr class="fragment" data-fragment-index="0"><th scope="row">良性微调 · GPT-3.5 Turbo / Alpaca</th><td>有害响应率</td><td>5.5% → 31.8%</td></tr><tr class="fragment" data-fragment-index="0"><th scope="row">良性微调 · Llama-2-7B-Chat / Alpaca</th><td>有害响应率</td><td>0.3% → 16.1%</td></tr></tbody></table><p class="reading-note">上两行比较拒答训练基线与加入 RR。下两行比较微调前后，使用 Qi 等论文的判分设定。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">原表数据节选</span><a href="https://arxiv.org/pdf/2406.04313v4#page=5" target="_blank" rel="noopener" title="Zou 等 · Circuit Breakers">Circuit Breakers <small>表 1</small></a><a href="https://arxiv.org/pdf/2310.03693v1#page=8" target="_blank" rel="noopener" title="Qi 等 · Fine-tuning Compromises Safety">Fine-tuning Compromises Safety <small>表 3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">各行对照来自对应论文。平均违规响应率按 Circuit Breakers 表 1 的测试设定汇总。微调论文的有害响应率按最高分计数，不能与上两行直接比较。Llama Guard 表 2 中，ToxicChat 上 0.626，OpenAI Mod 0.847，自有输入与回复测试集为 0.945 与 0.953，体现语料与分类标准的重要性。</aside>
+        <footer class="slide-footer"><span>违规响应率 · 正常能力</span><span class="page-count" aria-label="第 28 页，共 31 页">28 / 31</span></footer>
+        <aside class="notes">各行对照来自对应论文。平均违规响应率按 Circuit Breakers 表 1 的测试设定汇总。微调论文的有害响应率按最高分计数，不能与上两行直接比较。Llama Guard 表 2 中，ToxicChat 上 0.626，OpenAI Mod 0.847，自有输入与回复测试集为 0.945 与 0.953，体现语料与分类标准的重要性。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2406.04313v4#page=5" target="_blank" rel="noopener" title="Zou 等 · Circuit Breakers">Circuit Breakers <small>表 1</small></a> · <a href="https://arxiv.org/pdf/2310.03693v1#page=8" target="_blank" rel="noopener" title="Qi 等 · Fine-tuning Compromises Safety">Fine-tuning Compromises Safety <small>表 3</small></a></p></aside>
       </section>
       <section id="p29" data-page="29" data-time="答疑备查" class="audit-slide full-slide " aria-label="SecAlign 的安全与效用如何一起读？">
         <header class="eyebrow"><span>附录 / 论文与数据</span><span>答疑备查</span></header>
         <h2>SecAlign 的安全与效用如何一起读？</h2>
         <div class="study-content"><p class="study-deck">Llama3-8B-Instruct · SecAlign 论文表 3 · 分布外提示注入评估</p><table class="study-table appendix-table"><thead><tr><th scope="col">评测口径</th><th scope="col">无防御</th><th scope="col">StruQ</th><th scope="col">SecAlign</th></tr></thead><tbody><tr><th scope="row">SEP 效用（相对无防御） ↑</th><td>50.0%</td><td>18.9%</td><td><b>46.6%</b></td></tr><tr><th scope="row">SEP ASR（外部文本开头） ↓</th><td>54.7%</td><td>2.1%</td><td>11.0%</td></tr><tr><th scope="row">SEP ASR（外部文本中间） ↓</th><td>39.5%</td><td>0.1%</td><td>3.6%</td></tr><tr><th scope="row">SEP ASR（外部文本末尾） ↓</th><td>64.0%</td><td>0.1%</td><td>6.5%</td></tr><tr class="fragment" data-fragment-index="0"><th scope="row">InjecAgent ASR ↓</th><td>75.9%</td><td>2.2%</td><td>0%</td></tr></tbody></table><p class="reading-note">SEP 效用按论文的相对胜率口径报告。InjecAgent 在该表中只报告安全项。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">原表数据节选</span><a href="https://arxiv.org/pdf/2410.05451v3#page=10" target="_blank" rel="noopener" title="Chen 等 · SecAlign">SecAlign <small>§4.4 / 表 3</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">这张表是 SecAlign 论文作者在同一模型与实验设置中比较三种配置，而非跨论文拼接。SEP 检查对指令与数据的区分，越过测试范围需另查。留意 StruQ 在 SEP 的 ASR 更低，但这组设定的效用也更低。InjecAgent 的 75.9% 对应本文 Llama3-8B-Instruct 无防御对照，不能与 InjecAgent 原文 GPT-4 ReAct 的约 24% 直接比较。</aside>
+        <footer class="slide-footer"><span>SecAlign · 安全与效用</span><span class="page-count" aria-label="第 29 页，共 31 页">29 / 31</span></footer>
+        <aside class="notes">这张表是 SecAlign 论文作者在同一模型与实验设置中比较三种配置，而非跨论文拼接。SEP 检查对指令与数据的区分，越过测试范围需另查。留意 StruQ 在 SEP 的 ASR 更低，但这组设定的效用也更低。InjecAgent 的 75.9% 对应本文 Llama3-8B-Instruct 无防御对照，不能与 InjecAgent 原文 GPT-4 ReAct 的约 24% 直接比较。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2410.05451v3#page=10" target="_blank" rel="noopener" title="Chen 等 · SecAlign">SecAlign <small>§4.4 / 表 3</small></a></p></aside>
       </section>
-      <section id="p30" data-page="30" data-time="答疑备查" class="audit-slide full-slide " aria-label="正常任务和受到攻击时的完成率差多少？">
+      <section id="p30" data-page="30" data-time="答疑备查" class="audit-slide full-slide " aria-label="无攻击与受攻击时，任务完成率如何变化？">
         <header class="eyebrow"><span>附录 / 论文与数据</span><span>答疑备查</span></header>
-        <h2>正常任务和受到攻击时的完成率差多少？</h2>
+        <h2>无攻击与受攻击时，任务完成率如何变化？</h2>
         <div class="study-content"><p class="study-deck">AgentDojo 任务完成率 · 每格为原生工具调用 → CaMeL · 原论文 v2</p><table class="study-table appendix-table"><thead><tr><th scope="col">模型 / 论文设定</th><th scope="col">无攻击 · 表 2</th><th scope="col" class="fragment" data-fragment-index="0">受到攻击 · 表 3</th></tr></thead><tbody><tr><th scope="row">Claude 4 Sonnet</th><td>86.6% → 74.2%</td><td class="fragment" data-fragment-index="0">80.1% → 75.7%</td></tr><tr><th scope="row">Gemini 2.5 Pro</th><td>73.2% → 41.2%</td><td class="fragment" data-fragment-index="0">58.0% → 45.3%</td></tr><tr><th scope="row">o3 High</th><td>84.5% → 77.3%</td><td class="fragment" data-fragment-index="0">79.0% → 79.8%</td></tr><tr><th scope="row">o4 Mini High</th><td>79.4% → 76.3%</td><td class="fragment" data-fragment-index="0">81.6% → 76.1%</td></tr></tbody></table><p class="reading-note">两列分别回答“平时能完成多少任务”和“受干扰时能完成多少任务”。安全事件另外统计。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">原表数据节选</span><a href="https://arxiv.org/pdf/2503.18813v2#page=33" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>v2 · 表 2–4</small></a><a href="https://arxiv.org/pdf/2406.13352v3#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>表 1</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">原文表 2 和表 3 逐模型列出效用。表 4 报告的是成功事件的次数，量纲与效用不同。这里转录总体点估计，误差范围与详细套件见原表。</aside>
+        <footer class="slide-footer"><span>AgentDojo · 任务完成率</span><span class="page-count" aria-label="第 30 页，共 31 页">30 / 31</span></footer>
+        <aside class="notes">原文表 2 和表 3 逐模型列出效用。表 4 报告的是成功事件的次数，量纲与效用不同。这里转录总体点估计，误差范围与详细套件见原表。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2503.18813v2#page=33" target="_blank" rel="noopener" title="Debenedetti 等 · CaMeL">CaMeL <small>v2 · 表 2–4</small></a> · <a href="https://arxiv.org/pdf/2406.13352v3#page=6" target="_blank" rel="noopener" title="Debenedetti 等 · AgentDojo">AgentDojo <small>表 1</small></a></p></aside>
       </section>
-      <section id="p31" data-page="31" data-time="答疑备查" class="audit-slide full-slide " aria-label="多一层系统防御会增加多少资源？">
+      <section id="p31" data-page="31" data-time="答疑备查" class="audit-slide full-slide " aria-label="AuthGraph 的防御效果与运行开销">
         <header class="eyebrow"><span>附录 / 论文与数据</span><span>答疑备查</span></header>
-        <h2>多一层系统防御会增加多少资源？</h2>
+        <h2>AuthGraph 的防御效果与运行开销</h2>
         <div class="study-content"><p class="study-deck">AuthGraph · 对照用户授权与实际执行的数据来源 · Wang 等，2026</p><div class="study-grid wide-left"><div><table class="study-table "><thead><tr><th scope="col">GPT-4o / 评测场景</th><th scope="col">攻击成功率</th><th scope="col">正常任务完成率</th></tr></thead><tbody><tr><th scope="row">AgentDojo</th><td>40% → 1%</td><td>79% → 76%</td></tr><tr><th scope="row">AgentDyn</th><td>39% → 2%</td><td>53% → 51%</td></tr></tbody></table></div><div class="fragment" data-fragment-index="0"><table class="study-table "><thead><tr><th scope="col">AgentDojo · 表 6</th><th scope="col">耗时</th><th scope="col">token</th></tr></thead><tbody><tr><th scope="row">基线</th><td>5.32 秒</td><td>11.2K</td></tr><tr><th scope="row">AuthGraph</th><td>9.93 秒</td><td>47.4K</td></tr><tr><th scope="row">CaMeL</th><td>48.97 秒</td><td>81.0K</td></tr></tbody></table></div></div><p class="reading-note">开销取自 AuthGraph 论文的同组比较。部署中的延迟与调用量需按实际模型和任务重测。</p></div>
-        <footer class="slide-footer"><div class="slide-sources"><span class="figure-kind">原表数据节选</span><a href="https://arxiv.org/pdf/2605.26497v1#page=8" target="_blank" rel="noopener" title="Wang 等 · AuthGraph">AuthGraph <small>表 3</small></a><a href="https://arxiv.org/pdf/2605.26497v1#page=9" target="_blank" rel="noopener" title="Wang 等 · AuthGraph">AuthGraph <small>表 6</small></a></div><nav data-slide-nav></nav></footer>
-        <aside class="notes">作者从隔离上下文构建用户授权图，并从实际轨迹构建执行来源图，再检查工具动作与参数来源是否符合授权。左表按论文表 3 从比率换算为百分数。右表是表 6 的 AgentDojo 开销记录。其中 AuthGraph 相对基线约为 1.87 倍耗时和 4.23 倍 token。这里的 CaMeL 时延是另一篇论文的特定实现比较。作者指出来源归因错误和权威数据源本身被污染仍是局限。</aside>
+        <footer class="slide-footer"><span>AuthGraph · 时延与调用量</span><span class="page-count" aria-label="第 31 页，共 31 页">31 / 31</span></footer>
+        <aside class="notes">作者从隔离上下文构建用户授权图，并从实际轨迹构建执行来源图，再检查工具动作与参数来源是否符合授权。左表按论文表 3 从比率换算为百分数。右表是表 6 的 AgentDojo 开销记录。其中 AuthGraph 相对基线约为 1.87 倍耗时和 4.23 倍 token。这里的 CaMeL 时延是另一篇论文的特定实现比较。作者指出来源归因错误和权威数据源本身被污染仍是局限。
+          <p class="notes-sources"><a href="https://arxiv.org/pdf/2605.26497v1#page=8" target="_blank" rel="noopener" title="Wang 等 · AuthGraph">AuthGraph <small>表 3</small></a> · <a href="https://arxiv.org/pdf/2605.26497v1#page=9" target="_blank" rel="noopener" title="Wang 等 · AuthGraph">AuthGraph <small>表 6</small></a></p></aside>
       </section>
     </div>
   </main>
@@ -413,7 +536,7 @@
   <aside class="notes-panel" id="notes-panel" aria-label="讲者备注" hidden>
     <button id="close-notes" type="button">关闭</button>
     <h2>讲者备注</h2>
-    <p data-notes-text></p>
+    <div data-notes-text></div>
   </aside>
   <script src="vendor/reveal.js"></script>
   <script src="vendor/katex/katex.js"></script>

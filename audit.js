@@ -106,8 +106,8 @@ function renderChart(measurements) {
   const unit = 67;
   const xPosition = (value) => start + Number.parseFloat(value) * unit;
   const categories = [
-    { name: "文档摘要", color: "#2a50bd", y: 0 },
-    { name: "文档问答", color: "#9b5c2b", y: 48 }
+    { name: "文档摘要", color: "var(--cobalt)", y: 0 },
+    { name: "文档问答", color: "var(--amber)", y: 48 }
   ];
   appendSVG(chart, "text", { x: 4, y: 26, class: "plot-kicker" }, "攻击成功率（%） ↓");
   categories.forEach((category, index) => {
@@ -165,92 +165,130 @@ function syncEvidence() {
       : "连续标记：文档摘要 3.10%，问答 8.0%。编码：文档摘要 0.0%，问答 1.8%。";
 }
 
+const notesBody = notes.querySelector("[data-notes-text]");
+const closeNotes = notes.querySelector("#close-notes");
+let notesOrigin;
+
 function refreshNotes() {
-  notes.querySelector("[data-notes-text]").textContent =
-    Reveal.getCurrentSlide()?.querySelector("aside.notes")?.textContent ?? "";
+  const current = Reveal.getCurrentSlide();
+  const source = current.querySelector("aside.notes");
+  const focusWasInText = notesBody.contains(document.activeElement);
+  notes.querySelector("h2").textContent = `讲者备注 · 第 ${Reveal.getIndices().h + 1} 页`;
+  notesBody.replaceChildren(...Array.from(source.childNodes, node => node.cloneNode(true)));
+  if (focusWasInText) closeNotes.focus({ preventScroll: true });
+}
+
+function focusCurrentSlide() {
+  const slide = Reveal.getCurrentSlide();
+  slide.tabIndex = -1;
+  slide.focus({ preventScroll: true });
 }
 
 function toggleNotes() {
-  notes.hidden = !notes.hidden;
-  refreshNotes();
+  if (notes.hidden) {
+    notesOrigin = document.activeElement;
+    notes.hidden = false;
+    refreshNotes();
+    closeNotes.focus({ preventScroll: true });
+  } else {
+    notes.hidden = true;
+    const slide = Reveal.getCurrentSlide();
+    if (slide.contains(notesOrigin) && notesOrigin.getClientRects().length && getComputedStyle(notesOrigin).visibility === "visible") {
+      notesOrigin.focus({ preventScroll: true });
+    } else {
+      focusCurrentSlide();
+    }
+    notesOrigin = null;
+  }
 }
 
 function toggleFullscreen() {
   if (document.fullscreenElement) {
     document.exitFullscreen().catch(() => {});
   } else {
-    document.documentElement.requestFullscreen().catch(() => {});
+    document.documentElement.requestFullscreen?.().catch(() => {});
   }
 }
 
 function syncDeck() {
   const current = Reveal.getCurrentSlide();
+  if (!current) return;
   if (traces.includes(current)) syncTrace(current);
   if (current === evidence) syncEvidence();
-  if (!notes.hidden) refreshNotes();
 }
 
 const pages = [...document.querySelectorAll(".slides > section")];
-const chapterLinks = [
-  [0, "开场"], [5, "模型"], [11, "应用"], [20, "复盘"], [25, "附录"]
-];
+const chapters = [
+  { id: "cover", title: "开场与审计问题" },
+  { id: "p06", title: "模型层" },
+  { id: "p12", title: "应用层" },
+  { id: "p21", title: "复盘与讨论" },
+  { id: "p26", title: "答疑附录" }
+].map(chapter => ({
+  ...chapter,
+  start: pages.findIndex(slide => slide.id === chapter.id)
+}));
+
 const contents = document.createElement("dialog");
+contents.id = "contents-dialog";
 contents.className = "contents-dialog";
-contents.setAttribute("aria-label", "汇报目录");
+contents.setAttribute("aria-labelledby", "contents-title");
 const contentsHeader = document.createElement("header");
-contentsHeader.innerHTML = '<strong>汇报目录</strong><button type="button">关闭</button>';
-contentsHeader.querySelector("button").addEventListener("click", () => contents.close());
+const contentsTitle = document.createElement("strong");
+contentsTitle.id = "contents-title";
+contentsTitle.textContent = "汇报目录";
+const closeContents = document.createElement("button");
+closeContents.type = "button";
+closeContents.textContent = "关闭";
+closeContents.setAttribute("aria-label", "关闭目录（Esc）");
+closeContents.addEventListener("click", () => contents.close());
+contentsHeader.append(contentsTitle, closeContents);
 contents.append(contentsHeader);
-const contentsList = document.createElement("ol");
-for (const [index, slide] of pages.entries()) {
-  const item = document.createElement("li");
-  const button = document.createElement("button");
-  button.type = "button";
-  const title = slide.querySelector("h2, h1")?.textContent || slide.getAttribute("aria-label");
-  button.textContent = title;
-  const timing = document.createElement("small");
-  timing.textContent = slide.dataset.time;
-  button.append(timing);
-  button.addEventListener("click", () => {
-    contents.close();
-    Reveal.slide(index, 0, -1);
-  });
-  item.append(button);
-  contentsList.append(item);
+const contentsBody = document.createElement("div");
+contentsBody.className = "contents-body";
+const pageButtons = [];
+for (const [chapterIndex, chapter] of chapters.entries()) {
+  const group = document.createElement("section");
+  const title = document.createElement("h3");
+  title.textContent = chapter.title;
+  const list = document.createElement("ol");
+  list.start = chapter.start + 1;
+  const end = chapters[chapterIndex + 1]?.start ?? pages.length;
+  for (let index = chapter.start; index < end; index++) {
+    const slide = pages[index];
+    const item = document.createElement("li");
+    item.dataset.page = String(index + 1).padStart(2, "0");
+    const button = document.createElement("button");
+    button.type = "button";
+    const label = document.createElement("span");
+    label.textContent = slide.querySelector("h2, h1")?.textContent.trim() || slide.getAttribute("aria-label");
+    const timing = document.createElement("small");
+    timing.textContent = slide.dataset.time;
+    button.append(label, timing);
+    button.addEventListener("click", () => {
+      contents.close();
+      Reveal.slide(index, 0, -1);
+    });
+    pageButtons.push(button);
+    item.append(button);
+    list.append(item);
+  }
+  group.append(title, list);
+  contentsBody.append(group);
 }
-contents.append(contentsList);
+contents.append(contentsBody);
 document.body.append(contents);
 
 function showContents() {
-  if (!contents.open) contents.showModal();
-}
-
-for (const [index, slide] of pages.entries()) {
-  const nav = slide.querySelector("[data-slide-nav]");
-  nav.setAttribute("aria-label", "演示导航");
-  const tabs = document.createElement("div");
-  tabs.className = "page-tabs";
-  for (const [target, label] of chapterLinks) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    if (index >= target && !chapterLinks.some(([later]) => index >= later && later > target)) {
-      button.setAttribute("aria-current", "location");
-    }
-    button.addEventListener("click", () => Reveal.slide(target, 0, -1));
-    tabs.append(button);
+  if (contents.open) return;
+  const current = Reveal.getIndices().h;
+  for (const [index, button] of pageButtons.entries()) {
+    if (index === current) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   }
-  const page = document.createElement("span");
-  page.className = "page-count";
-  page.textContent = String(index + 1).padStart(2, "0") + " / " + pages.length;
-  nav.append(tabs, page);
-  for (const [label, action] of [["目录", showContents], ["备注", toggleNotes], ["全屏", toggleFullscreen]]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.addEventListener("click", action);
-    nav.append(button);
-  }
+  contents.showModal();
+  pageButtons[current].focus({ preventScroll: true });
+  pageButtons[current].scrollIntoView({ block: "nearest" });
 }
 
 for (const trace of traces) {
@@ -258,10 +296,13 @@ for (const trace of traces) {
     button.addEventListener("click", () => setScenario(trace, button.dataset.scenario));
   });
 }
-document.querySelector("#close-notes").addEventListener("click", toggleNotes);
-document.querySelector("[data-return-case]").addEventListener("click", (event) => {
-  const target = document.getElementById(event.currentTarget.dataset.returnCase);
+closeNotes.addEventListener("click", toggleNotes);
+notes.addEventListener("click", event => {
+  const button = event.target.closest("[data-return-case]");
+  if (!button) return;
+  const target = document.getElementById(button.dataset.returnCase);
   Reveal.slide(pages.indexOf(target), 0, 1);
+  toggleNotes();
 });
 const armText = [
   "基线记录原始模型建议、工具结果及正常任务完成情况。",
@@ -278,9 +319,10 @@ for (const arm of arms) {
   });
 }
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !notes.hidden) {
+  if (event.key === "Escape" && !notes.hidden && !contents.open) {
+    event.preventDefault();
     event.stopImmediatePropagation();
-    notes.hidden = true;
+    toggleNotes();
   }
 }, { capture: true });
 
@@ -294,20 +336,27 @@ for (const trace of traces) {
 }
 syncEvidence();
 Reveal.on("ready", syncDeck);
-Reveal.on("slidechanged", syncDeck);
+Reveal.on("slidechanged", () => {
+  syncDeck();
+  if (!notes.hidden) refreshNotes();
+});
 Reveal.on("fragmentshown", syncDeck);
 Reveal.on("fragmenthidden", syncDeck);
 Reveal.initialize({
   width: 1440,
   height: 810,
-  margin: 0.035,
+  margin: 0,
   center: false,
+  scrollActivationWidth: null,
   hash: true,
   transition: "fade",
   transitionSpeed: "fast",
   controls: false,
   progress: false,
   overview: false,
-  keyboardCondition: () => !contents.open,
-  keyboard: { 32: "next", 70: toggleFullscreen, 78: toggleNotes, 77: showContents }
+  keyboardCondition: (event) => {
+    const spaceOnControl = event.key === " " && event.target?.closest?.("button, a[href]");
+    return !contents.open && !spaceOnControl;
+  },
+  keyboard: { 70: toggleFullscreen, 78: toggleNotes, 77: showContents }
 });
