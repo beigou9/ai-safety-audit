@@ -3,7 +3,6 @@
 const traceTemplate = document.querySelector("#trace-template");
 const traces = [document.querySelector("#mechanism"), document.querySelector("#classroom")];
 const evidence = document.querySelector("#evidence");
-const notes = document.querySelector("#notes-panel");
 const svgNS = "http://www.w3.org/2000/svg";
 
 for (const trace of document.querySelectorAll("[data-trace]")) {
@@ -75,6 +74,7 @@ function currentPhase(slide, initial) {
 function syncTrace(mechanism) {
   const stage = currentPhase(mechanism, 1);
   const phase = steps[stage];
+  const direction = Math.sign(stage - Number(mechanism.dataset.stage ?? stage)) || 1;
   mechanism.dataset.stage = String(stage);
   const trace = mechanism.querySelector("[data-trace]");
   trace.dataset.phase = String(stage);
@@ -83,8 +83,8 @@ function syncTrace(mechanism) {
     layer.setAttribute("aria-hidden", String(Number(layer.dataset.tracePhase) > stage));
   }
   mechanism.querySelector("[data-stage-label]").textContent = phase.label;
-  mechanism.querySelector("[data-trace-message]").textContent = phase.title;
-  mechanism.querySelector("[data-trace-reading]").textContent = phase.reading;
+  setPresentationText(mechanism.querySelector("[data-trace-message]"), phase.title, direction);
+  setPresentationText(mechanism.querySelector("[data-trace-reading]"), phase.reading, direction);
   mechanism.querySelector(".trace-message").hidden = stage === 3;
   mechanism.querySelector("[data-decision]").hidden = stage !== 3;
   if (stage !== 3) setScenario(mechanism, "blocked");
@@ -155,24 +155,15 @@ function renderChart(measurements) {
 
 function syncEvidence() {
   const phase = currentPhase(evidence, 0);
+  const direction = Math.sign(phase - Number(evidence.dataset.stage ?? phase)) || 1;
   evidence.dataset.stage = String(phase);
-  evidence.querySelector("[data-evidence-message]").textContent = evidenceMessages[phase];
+  setPresentationText(evidence.querySelector("[data-evidence-message]"), evidenceMessages[phase], direction);
   evidence.querySelector(".chart-encoding").setAttribute("aria-hidden", String(phase === 0));
   evidence.querySelector(".chart-comparison").setAttribute("aria-hidden", String(phase !== 2));
   evidence.querySelector("#chart-desc").textContent =
     phase === 0
       ? "文档摘要使用连续标记后为 3.10%，问答为 8.0%。"
       : "连续标记：文档摘要 3.10%，问答 8.0%。编码：文档摘要 0.0%，问答 1.8%。";
-}
-
-function refreshNotes() {
-  notes.querySelector("[data-notes-text]").textContent =
-    Reveal.getCurrentSlide()?.querySelector("aside.notes")?.textContent ?? "";
-}
-
-function toggleNotes() {
-  notes.hidden = !notes.hidden;
-  refreshNotes();
 }
 
 function toggleFullscreen() {
@@ -198,9 +189,7 @@ function syncConcept(slide) {
     const active = phase >= Number(layer.dataset.from) && phase <= Number(layer.dataset.until ?? total);
     layer.classList.toggle("is-active", active);
   }
-  for (const caption of scene.querySelectorAll("[data-motion-caption]")) {
-    caption.hidden = phase !== Number(caption.dataset.motionCaption);
-  }
+  showPresentationText(scene.querySelector(".scene-caption"), "data-motion-caption", phase);
 }
 
 function syncDeck() {
@@ -208,7 +197,6 @@ function syncDeck() {
   if (traces.includes(current)) syncTrace(current);
   if (current === evidence) syncEvidence();
   syncConcept(current);
-  if (!notes.hidden) refreshNotes();
 }
 
 const pages = [...document.querySelectorAll(".slides > section")];
@@ -270,7 +258,7 @@ for (const [index, slide] of pages.entries()) {
   page.className = "page-count";
   page.textContent = String(index + 1).padStart(2, "0") + " / " + pages.length;
   nav.append(tabs, page);
-  for (const [label, action] of [["目录", showContents], ["备注", toggleNotes], ["全屏", toggleFullscreen]]) {
+  for (const [label, action] of [["目录", showContents], ["全屏", toggleFullscreen]]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
@@ -284,7 +272,6 @@ for (const trace of traces) {
     button.addEventListener("click", () => setScenario(trace, button.dataset.scenario));
   });
 }
-document.querySelector("#close-notes").addEventListener("click", toggleNotes);
 document.querySelector("[data-return-case]").addEventListener("click", (event) => {
   const target = document.getElementById(event.currentTarget.dataset.returnCase);
   Reveal.slide(pages.indexOf(target), 0, 1);
@@ -306,15 +293,13 @@ const arms = [...matrix.querySelectorAll("[data-arm]")];
 for (const arm of arms) {
   arm.addEventListener("click", () => {
     for (const other of arms) other.setAttribute("aria-pressed", String(other === arm));
-    matrix.parentElement.querySelector(".arm-detail").textContent = armText[Number(arm.dataset.arm)];
+    const armIndex = Number(arm.dataset.arm);
+    const detail = matrix.parentElement.querySelector(".arm-detail");
+    const direction = Math.sign(armIndex - Number(detail.dataset.arm ?? 0)) || 1;
+    setPresentationText(detail, armText[armIndex], direction);
+    detail.dataset.arm = String(armIndex);
   });
 }
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !notes.hidden) {
-    event.stopImmediatePropagation();
-    notes.hidden = true;
-  }
-}, { capture: true });
 
 renderChart(window.spotlightingEvidence);
 for (const item of document.querySelectorAll("[data-math]")) {
@@ -342,5 +327,5 @@ Reveal.initialize({
   progress: false,
   overview: false,
   keyboardCondition: () => !contents.open,
-  keyboard: { 32: "next", 70: toggleFullscreen, 78: toggleNotes, 77: showContents }
+  keyboard: { 32: "next", 70: toggleFullscreen, 77: showContents }
 });

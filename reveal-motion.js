@@ -26,9 +26,8 @@ for (const layer of document.querySelectorAll(".motion-layer")) {
 }
 
 function syncVisualLogic(slide, step) {
-  for (const item of slide.querySelectorAll("[data-logic-at]")) {
-    item.hidden = Number(item.dataset.logicAt) !== step;
-  }
+  const cue = slide.querySelector("[data-logic-cue]");
+  if (cue) showPresentationText(cue, "data-logic-at", step);
   for (const item of slide.querySelectorAll("[data-logic-from]")) {
     const shown = step >= Number(item.dataset.logicFrom);
     item.classList.toggle("is-logic-visible", shown);

@@ -212,8 +212,6 @@
 }
 .logic-cue p { display: flex; align-items: baseline; gap: 15px; color: var(--body-ink); font-size: 20px; line-height: 1.43; }
 .logic-cue strong { color: #224577; font-size: 17px; white-space: nowrap; }
-.motion-live .logic-cue p:not([hidden]) { animation: logic-appear 390ms var(--ink-ease) both; }
-@keyframes logic-appear { from { opacity: .25; } to { opacity: 1; } }
 
 .method-map {
   display: grid;
@@ -307,7 +305,6 @@
   transform: translateY(0);
   transition-delay: var(--plot-lag,105ms);
 }
-.present .scene-caption > :not([hidden]) { animation: ink-in 500ms var(--ink-ease) both; }
 
 .chart-encoding, .chart-comparison { transition: opacity 530ms var(--ink-ease), visibility 530ms; }
 .chart-encoding .plot-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 820ms var(--ink-ease); }
@@ -337,4 +334,13 @@
 .reveal .slides section[data-laterano]:not(.motion-live) :is(.fragment,[data-logic-from],[data-method-index],.motion-layer,.chart-encoding,.chart-comparison),
 .reveal .slides section[data-laterano]:not(.motion-live) :is(.branch-rail,.checkpoint-rail,.story-ink) .ink-path {
   transition: none !important;
+}
+.text-swap-host { position: relative; }
+.text-swap-value { display: block; }
+.text-swap-out {
+  position: absolute !important;
+  z-index: 1;
+  margin: 0 !important;
+  pointer-events: none;
+  user-select: none;
 }

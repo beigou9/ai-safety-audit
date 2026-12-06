@@ -272,21 +272,6 @@ svg { display: block; }
   text-align: left;
   font-weight: 700;
 }
-.notes-panel {
-  position: fixed;
-  z-index: 20;
-  bottom: max(14px,4vh);
-  right: max(14px,3vw);
-  width: min(560px,90vw);
-  padding: 20px 25px;
-  background: #fcfbf6;
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--cobalt);
-  box-shadow: 0px 9px 32px #111c3a41;
-}
-.notes-panel h2 { font: 700 24px var(--head); }
-.notes-panel p { margin: 10px 0 0; font: 17px/1.6 var(--sans); }
-.notes-panel button { float: right; background: transparent; color: var(--cobalt); border: 1px solid var(--fine); }
 @media (prefers-reduced-motion: reduce) {
   .audit-slide *, .audit-slide *::before, .audit-slide *::after { transition-duration: 0s !important; }
 }
@@ -544,7 +529,6 @@ svg { display: block; }
   padding: 5px 11px;
 }
 .scene-actions button:disabled { cursor: default; opacity: .43; }
-.notes-panel p { white-space: pre-line; }
 
 
 /* Persistent diagrams: the same canvas follows each Reveal fragment. */
