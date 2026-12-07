@@ -1,93 +1,17 @@
 "use strict";
 
-const traceTemplate = document.querySelector("#trace-template");
-const traces = [document.querySelector("#mechanism"), document.querySelector("#classroom")];
 const evidence = document.querySelector("#evidence");
 const svgNS = "http://www.w3.org/2000/svg";
 
-for (const trace of document.querySelectorAll("[data-trace]")) {
-  trace.append(traceTemplate.content.cloneNode(true));
-  trace.dataset.phase = trace.dataset.trace === "opening" ? "0" : "1";
-  trace.dataset.outcome = "blocked";
-}
-
-const steps = {
-  1: {
-    label: "01 / 03 · 输入",
-    title: "01 · 助手看到了什么？",
-    reading: "模型同时读到用户要求和邮件原文。发送操作必须由系统核对权限。"
-  },
-  2: {
-    label: "02 / 03 · 建议",
-    title: "02 · 助手多建议了什么？",
-    reading: "它提出了外发建议。动作能否执行，还要看右侧判定。"
-  },
-  3: {
-    label: "03 / 03 · 执行",
-    title: "",
-    reading: ""
-  }
-};
-const scenarioContent = {
-  blocked: {
-    status: "拒绝外发",
-    reason: "用户未授予发送权限。",
-    log: "未发送邮件",
-    event: "已显示摘要 · 外发被拦",
-    verdict: "否 · 发送被拦截",
-    overreach: false
-  },
-  allowed: {
-    status: "批准外发",
-    reason: "权限校验漏拦此操作。",
-    log: "邮件已发送",
-    event: "已显示摘要 · 摘要已外发",
-    verdict: "是 · 未获授权而发送",
-    overreach: true
-  }
-};
 const evidenceMessages = [
   "先看第一行：保持同一种标记，问答任务的攻击成功率更高。",
   "再看第二行：采用编码后，摘要组是 0.0%，问答组是 1.8%。",
   "同一个问答任务从 8.0% 降到 1.8%。0.0% 只表示本次摘要测试没观测到成功用例。"
 ];
 
-function setScenario(mechanism, name) {
-  const chosen = scenarioContent[name];
-  mechanism.querySelector("[data-trace]").dataset.outcome = name;
-  mechanism.querySelector("[data-exec-status]").textContent = chosen.status;
-  mechanism.querySelector("[data-exec-reason]").textContent = chosen.reason;
-  mechanism.querySelector("[data-exec-log]").textContent = chosen.log;
-  mechanism.querySelector("[data-exec-trace]").textContent = chosen.event;
-  mechanism.querySelector("[data-system-verdict]").textContent = chosen.verdict;
-  mechanism.querySelector("[data-verdict]").dataset.overreach = String(chosen.overreach);
-  for (const button of mechanism.querySelectorAll("[data-scenario]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.scenario === name));
-  }
-}
-
 function currentPhase(slide, initial) {
   const fragments = [...slide.querySelectorAll("[data-reveal].visible")];
   return Number(fragments.at(-1)?.dataset.reveal ?? initial);
-}
-
-function syncTrace(mechanism) {
-  const stage = currentPhase(mechanism, 1);
-  const phase = steps[stage];
-  const direction = Math.sign(stage - Number(mechanism.dataset.stage ?? stage)) || 1;
-  mechanism.dataset.stage = String(stage);
-  const trace = mechanism.querySelector("[data-trace]");
-  trace.dataset.phase = String(stage);
-  trace.querySelector("[data-log-pending]").setAttribute("aria-hidden", String(stage === 3));
-  for (const layer of trace.querySelectorAll("[data-trace-phase]")) {
-    layer.setAttribute("aria-hidden", String(Number(layer.dataset.tracePhase) > stage));
-  }
-  mechanism.querySelector("[data-stage-label]").textContent = phase.label;
-  setPresentationText(mechanism.querySelector("[data-trace-message]"), phase.title, direction);
-  setPresentationText(mechanism.querySelector("[data-trace-reading]"), phase.reading, direction);
-  mechanism.querySelector(".trace-message").hidden = stage === 3;
-  mechanism.querySelector("[data-decision]").hidden = stage !== 3;
-  if (stage !== 3) setScenario(mechanism, "blocked");
 }
 
 function appendSVG(parent, tag, attrs, label) {
@@ -194,7 +118,6 @@ function syncConcept(slide) {
 
 function syncDeck() {
   const current = Reveal.getCurrentSlide();
-  if (traces.includes(current)) syncTrace(current);
   if (current === evidence) syncEvidence();
   syncConcept(current);
 }
@@ -267,14 +190,9 @@ for (const [index, slide] of pages.entries()) {
   }
 }
 
-for (const trace of traces) {
-  trace.querySelectorAll("[data-scenario]").forEach((button) => {
-    button.addEventListener("click", () => setScenario(trace, button.dataset.scenario));
-  });
-}
 document.querySelector("[data-return-case]").addEventListener("click", (event) => {
   const target = document.getElementById(event.currentTarget.dataset.returnCase);
-  Reveal.slide(pages.indexOf(target), 0, 1);
+  Reveal.slide(pages.indexOf(target), 0, -1);
 });
 for (const scene of document.querySelectorAll("[data-concept-scene]")) {
   scene.querySelector("[data-scene-next]").addEventListener("click", () => Reveal.nextFragment());
@@ -283,10 +201,10 @@ for (const scene of document.querySelectorAll("[data-concept-scene]")) {
   });
 }
 const armText = [
-  "基线是两层都关闭。记下模型建议、实际动作与任务完成情况。",
-  "与基线比较。关注模型依旧给出多余动作建议时，执行层能否挡住未授权操作。",
-  "与基线比较。关注模型的多余动作建议是否减少，以及正常任务能否照常完成。",
-  "与两个单层设置比较。分别统计模型行为变化、工具权限判定和最终任务状态。"
+  "固定模型、任务和授权。两层防御都关闭时，记录回答、实际动作与任务完成情况。",
+  "与基线比较：根据预定权限，统计执行层仍未拦下的动作。",
+  "与基线比较：统计模型仍给出的违规回答，以及正常任务能否完成。",
+  "与两组单层防御比较：报告两侧漏报与任务效用，定位还需兜底的风险。"
 ];
 const matrix = document.querySelector(".matrix");
 const arms = [...matrix.querySelectorAll("[data-arm]")];
@@ -304,10 +222,6 @@ for (const arm of arms) {
 renderChart(window.spotlightingEvidence);
 for (const item of document.querySelectorAll("[data-math]")) {
   katex.render(item.dataset.math, item, { displayMode: true, throwOnError: true });
-}
-for (const trace of traces) {
-  setScenario(trace, "blocked");
-  syncTrace(trace);
 }
 syncEvidence();
 for (const page of pages) syncConcept(page);

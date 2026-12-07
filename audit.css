@@ -674,3 +674,33 @@ svg { display: block; }
   .present .is-active .motion-cursor,
   .closing-slide.present .closing-trail { animation: none; }
 }
+
+.coverage-table td, .coverage-table th { font-size: 22px; }
+.coverage-table th:first-child { width: 22%; }
+.coverage-note { margin-top: 15px; }
+
+.coverage-snow { margin: 33px 0 24px; }
+.snow-stages {
+  display: grid;
+  grid-template-columns: 1fr .65fr 1fr .65fr 1fr .65fr 1fr;
+  align-items: center;
+  text-align: center;
+}
+.snow-stages > span:not(.snow-arrow) {
+  padding: 16px 6px;
+  border-block: 1px solid var(--rule);
+  background: #edf3ff;
+  color: var(--ink);
+  font: 700 22px var(--head);
+}
+.snow-arrow { color: var(--cobalt); font: 700 21px var(--sans); }
+.snow-arrow b { display: block; font-size: 28px; }
+.coverage-snow figcaption { color: var(--quiet); margin-top: 17px; font-size: 18px; }
+.snow-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.snow-metrics > div { padding: 18px 16px; border-top: 2px solid var(--rule); background: #f4f8ff; }
+.snow-metrics strong { display: block; color: var(--cobalt); font: 700 33px var(--head); }
+.snow-metrics span { display: block; color: var(--body-ink); font-size: 19px; margin-top: 7px; }
