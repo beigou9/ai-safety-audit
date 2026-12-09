@@ -4,9 +4,9 @@ const evidence = document.querySelector("#evidence");
 const svgNS = "http://www.w3.org/2000/svg";
 
 const evidenceMessages = [
-  "先看第一行：保持同一种标记，问答任务的攻击成功率更高。",
-  "再看第二行：采用编码后，摘要组是 0.0%，问答组是 1.8%。",
-  "同一个问答任务从 8.0% 降到 1.8%。0.0% 只表示本次摘要测试没观测到成功用例。"
+  "连续标记下，摘要组是 3.10%，问答组是 8.0%。",
+  "改用编码，摘要组没测到成功用例，问答组还有 1.8%。",
+  "问答从 8.0% 降到 1.8%。同一模型在编码后，部分正常任务表现变差。"
 ];
 
 function currentPhase(slide, initial) {
@@ -215,10 +215,10 @@ for (const scene of document.querySelectorAll("[data-concept-scene]")) {
   });
 }
 const armText = [
-  "固定模型、任务和授权。两层防御都关闭时，记录回答、实际动作与任务完成情况。",
-  "与基线比较：根据预定权限，统计执行层仍未拦下的动作。",
-  "与基线比较：统计模型仍给出的违规回答，以及正常任务能否完成。",
-  "与两组单层防御比较：报告两侧漏报与任务效用，定位还需兜底的风险。"
+  "记录原始回答、工具实际执行的动作，以及正常任务有没有完成。",
+  "看模型是否还会提出未授权的动作，再查执行器有没有把它拦下。",
+  "与基线对照，数一数本应拒绝的回答还有多少，再看正常任务有没有受影响。",
+  "和两种单独防御的结果比。分别计违规回答、实际越权和正常任务完成率。"
 ];
 const matrix = document.querySelector(".matrix");
 const arms = [...matrix.querySelectorAll("[data-arm]")];

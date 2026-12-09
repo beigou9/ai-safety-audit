@@ -358,7 +358,7 @@
   box-shadow: 0 0 0 5px #e8c2897d;
   transform: rotate(45deg);
 }
-.camel-send { top: 133px; left: 71%; font-size: 15px; }
+.camel-send { top: 104px; left: 82.5%; font-size: 15px; }
 .camel-check-post {
   position: absolute;
   top: 120px;
@@ -382,7 +382,7 @@
   box-shadow: 0 0 0 4px #e8c694;
 }
 .present .camel-gate.is-active .camel-stop-dot { animation: stop-at-gate 610ms 130ms var(--space-ease) backwards; }
-@keyframes stop-at-gate { from { transform: translateX(-110px); } to { transform: translateX(0); } }
+@keyframes stop-at-gate { from { opacity: 0; } to { opacity: 1; } }
 .camel-stop { top: 187px; left: 77%; font-size: 15px; }
 /* Fine construction marks stay attached to the projected surfaces. */
 .space-grid::before,.boundary-plane::before,.camel-plinth::before {
