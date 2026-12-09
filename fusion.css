@@ -96,7 +96,6 @@ body { background: #0f1b31; }
   border-bottom-color: currentColor;
   background: #d9e7fb66;
 }
-[data-laterano] .slide-footer .slide-sources { column-gap: 10px; }
 [data-laterano] .slide-footer .page-count {
   min-width: 75px;
   text-align: center;
@@ -165,6 +164,24 @@ body { background: #0f1b31; }
   font: 450 24px/1.4 var(--report-sans);
   border-color: #7697c6;
 }
+[data-laterano="hero"] .cover-credits {
+  display: grid;
+  gap: 9px;
+  margin-top: 27px;
+  color: var(--ink);
+  font: 450 20px/1.45 var(--report-sans);
+}
+.cover-credits strong { color: var(--cobalt); font-size: 23px; font-weight: 750; }
+.cover-members,
+.cover-members ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 15px;
+}
+.cover-members ul { list-style: none; padding: 0; margin: 0; }
+.cover-members > span { color: var(--quiet); font-size: 16px; }
+.cover-members li { font-weight: 650; }
 [data-laterano="hero"] .cover-art {
   inset: 68px 39px auto auto;
   width: 658px;

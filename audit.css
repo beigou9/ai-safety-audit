@@ -278,15 +278,7 @@ svg { display: block; }
 
 
 /* Full deck layouts */
-.slide-footer .slide-sources {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 7px 13px;
-  flex-wrap: wrap;
-  font-size: 13px;
-}
-.slide-footer nav { flex: 0 0 auto; }
+.slide-footer nav { flex: 0 0 auto; margin-left: auto; }
 .slide-footer button[aria-current="location"] { color: var(--cobalt); background: #e3eaf7; }
 .slide-footer .page-count {
   color: var(--ink);
@@ -417,24 +409,30 @@ svg { display: block; }
   background: #fafaf7; color: var(--ink); font-size: 23px;
 }
 .matrix button[aria-pressed=true] { color: white; background: var(--cobalt); border-color: var(--cobalt); }
-.contents-dialog {
+:is(.contents-dialog,.sources-dialog) {
   width: min(850px,87vw); max-height: 83vh; padding: 20px 26px;
   background: var(--paper); color: var(--ink); border: 1px solid var(--rule);
   box-shadow: 0 16px 48px #101c3b55;
 }
-.contents-dialog::backdrop { background: #1a254a80; }
-.contents-dialog header {
+:is(.contents-dialog,.sources-dialog)::backdrop { background: #1a254a80; }
+:is(.contents-dialog,.sources-dialog) header {
   display: flex; justify-content: space-between; align-items: center;
   font: 700 24px var(--head); border-bottom: 1px solid var(--rule); padding-bottom: 13px;
 }
 .contents-dialog ol { padding-left: 29px; margin-bottom: 0; }
 .contents-dialog li { border-bottom: 1px solid var(--fine); }
-.contents-dialog button {
+:is(.contents-dialog,.sources-dialog) button {
   border: 0; background: transparent; color: var(--ink); padding: 8px;
 }
 .contents-dialog li button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; }
-.contents-dialog button:hover { background: #e3eaf7; }
+:is(.contents-dialog,.sources-dialog) button:hover { background: #e3eaf7; }
 .contents-dialog small { color: var(--quiet); white-space: nowrap; }
+.sources-dialog { width: min(630px,87vw); }
+.source-links {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0 4px;
+}
 
 /* Exposition and keyboard-paced concept animations */
 .cover-title .cover-question {

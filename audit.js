@@ -139,6 +139,8 @@ contentsHeader.innerHTML = '<strong>汇报目录</strong><button type="button">�
 contentsHeader.querySelector("button").addEventListener("click", () => contents.close());
 contents.append(contentsHeader);
 const contentsList = document.createElement("ol");
+const sourcesDialog = document.querySelector("#slide-sources-dialog");
+const sourceLinks = sourcesDialog.querySelector(".source-links");
 for (const [index, slide] of pages.entries()) {
   const item = document.createElement("li");
   const button = document.createElement("button");
@@ -181,6 +183,18 @@ for (const [index, slide] of pages.entries()) {
   page.className = "page-count";
   page.textContent = String(index + 1).padStart(2, "0") + " / " + pages.length;
   nav.append(tabs, page);
+  const sources = slide.querySelector("[data-slide-sources]");
+  if (sources) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "来源";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => {
+      sourceLinks.replaceChildren(sources.content.cloneNode(true));
+      sourcesDialog.showModal();
+    });
+    nav.append(button);
+  }
   for (const [label, action] of [["目录", showContents], ["全屏", toggleFullscreen]]) {
     const button = document.createElement("button");
     button.type = "button";
@@ -240,6 +254,6 @@ Reveal.initialize({
   controls: false,
   progress: false,
   overview: false,
-  keyboardCondition: () => !contents.open,
+  keyboardCondition: () => !contents.open && !sourcesDialog.open,
   keyboard: { 32: "next", 70: toggleFullscreen, 77: showContents }
 });
